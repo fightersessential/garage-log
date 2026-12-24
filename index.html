@@ -195,7 +195,9 @@ en:{appTitle:'Garage log',home:'Home',history:'History',reminders:'Reminders',ga
  addFirst:'Add a vehicle first.',search:'Search station, category, note',all:'All',refuels:'Refuels',services:'Services',expenses:'Expenses',noMatch:'No entries match',
  repeats:'repeats',due:'Due',soon:'Soon',done:'Done',planned:'Planned',noRems:'No reminders. Add oil changes, inspections, insurance renewals…',newRem:'New reminder',
  dOver:d=>`${d} d overdue`,today:'today',inD:d=>`in ${d} d`,distOver:(d,u)=>`${d} ${u} over`,inDist:(d,u)=>`in ${d} ${u}`,noDue:'No due date',
- units:'Units',currency:'Currency',distance:'Distance',volume:'Volume',language:'Language',backup:'Backup',records:n=>`${n} records. Export a backup file to iCloud Drive or Files, or import one. You can also copy or paste the text below.`,exportFile:'Export backup file',importFile:'Import backup file',exported:'Exported',
+ units:'Units',currency:'Currency',distance:'Distance',volume:'Volume',language:'Language',backup:'Backup',records:n=>`${n} records. Export a backup file to iCloud Drive or Files, or import one. You can also copy or paste the text below.`,syncT:'Sync between devices',syncOff:'Sync is not set up yet. Add your Firebase settings to config.js (see README) to sync between devices.',syncOut:'Sign in with the same account on every device to keep them in sync.',email:'Email',password:'Password',signIn:'Sign in',signUp:'Create account',forgot:'Forgot password?',signOut:'Sign out',syncOk:e=>`Synced · ${e}`,syncing:'Syncing…',syncLoading:'Starting sync…',syncOffline:'Offline. Changes sync when you are back online.',syncErr:'Sync problem: ',
+ errs:{'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with this email.','auth/email-already-in-use':'An account with this email already exists. Sign in instead.','auth/weak-password':'Password needs at least 6 characters.','auth/invalid-email':'That email address looks wrong.','auth/missing-password':'Enter a password.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many attempts. Try again later.','permission-denied':'Access denied. Check the Firestore rules (README).','load':'Could not load sync. Check your internet connection.','reset-sent':'Password reset email sent.'},
+ exportFile:'Export backup file',importFile:'Import backup file',exported:'Exported',
  copyBackup:'Copy backup',importPasted:'Import pasted',copied:'Copied',selectCopy:'Select all and copy',invalid:'Not valid backup data',tapImport:n=>`Tap again to import ${n} records`,imported:'Imported',backupData:'Backup data',total:'total',
  newT:{fuel:'New refuel',expense:'New expense',service:'New service',reminder:'New reminder',vehicle:'New vehicle'},editT:{fuel:'Edit refuel',expense:'Edit expense',service:'Edit service',reminder:'Edit reminder',vehicle:'Edit vehicle'},
  kind:{fuel:'Refuel',expense:'Expense',service:'Service',reminder:'Reminder',vehicle:'Vehicle'},
@@ -213,7 +215,9 @@ de:{appTitle:'Garagenbuch',home:'Start',history:'Verlauf',reminders:'Erinnerunge
  addFirst:'Füge zuerst ein Fahrzeug hinzu.',search:'Tankstelle, Kategorie, Notiz suchen',all:'Alle',refuels:'Tanken',services:'Wartungen',expenses:'Ausgaben',noMatch:'Keine passenden Einträge',
  repeats:'wiederkehrend',due:'Fällig',soon:'Bald',done:'Erledigt',planned:'Geplant',noRems:'Keine Erinnerungen. Füge Ölwechsel, Inspektionen, TÜV oder Versicherung hinzu…',newRem:'Neue Erinnerung',
  dOver:d=>`${d} T überfällig`,today:'heute',inD:d=>`in ${d} T`,distOver:(d,u)=>`${d} ${u} überschritten`,inDist:(d,u)=>`in ${d} ${u}`,noDue:'Kein Fälligkeitsdatum',
- units:'Einheiten',currency:'Währung',distance:'Strecke',volume:'Menge',language:'Sprache',backup:'Sicherung',records:n=>`${n} Datensätze. Exportiere eine Sicherungsdatei nach iCloud Drive oder Dateien, oder importiere eine. Du kannst den Text unten auch kopieren oder einfügen.`,exportFile:'Sicherung exportieren',importFile:'Sicherung importieren',exported:'Exportiert',
+ units:'Einheiten',currency:'Währung',distance:'Strecke',volume:'Menge',language:'Sprache',backup:'Sicherung',records:n=>`${n} Datensätze. Exportiere eine Sicherungsdatei nach iCloud Drive oder Dateien, oder importiere eine. Du kannst den Text unten auch kopieren oder einfügen.`,syncT:'Geräte synchronisieren',syncOff:'Synchronisierung ist noch nicht eingerichtet. Trage deine Firebase-Daten in config.js ein (siehe README), um zwischen Geräten zu synchronisieren.',syncOut:'Melde dich auf jedem Gerät mit demselben Konto an, um sie synchron zu halten.',email:'E-Mail',password:'Passwort',signIn:'Anmelden',signUp:'Konto erstellen',forgot:'Passwort vergessen?',signOut:'Abmelden',syncOk:e=>`Synchronisiert · ${e}`,syncing:'Synchronisiere…',syncLoading:'Starte Synchronisierung…',syncOffline:'Offline. Änderungen werden synchronisiert, sobald du wieder online bist.',syncErr:'Sync-Problem: ',
+ errs:{'auth/invalid-credential':'E-Mail oder Passwort falsch.','auth/wrong-password':'E-Mail oder Passwort falsch.','auth/user-not-found':'Kein Konto mit dieser E-Mail.','auth/email-already-in-use':'Es gibt schon ein Konto mit dieser E-Mail. Melde dich stattdessen an.','auth/weak-password':'Das Passwort braucht mindestens 6 Zeichen.','auth/invalid-email':'Die E-Mail-Adresse sieht falsch aus.','auth/missing-password':'Bitte ein Passwort eingeben.','auth/network-request-failed':'Keine Internetverbindung.','auth/too-many-requests':'Zu viele Versuche. Bitte später erneut.','permission-denied':'Zugriff verweigert. Prüfe die Firestore-Regeln (README).','load':'Sync konnte nicht geladen werden. Prüfe deine Internetverbindung.','reset-sent':'E-Mail zum Zurücksetzen gesendet.'},
+ exportFile:'Sicherung exportieren',importFile:'Sicherung importieren',exported:'Exportiert',
  copyBackup:'Sicherung kopieren',importPasted:'Eingefügtes importieren',copied:'Kopiert',selectCopy:'Alles markieren und kopieren',invalid:'Keine gültigen Sicherungsdaten',tapImport:n=>`Erneut tippen, um ${n} Datensätze zu importieren`,imported:'Importiert',backupData:'Sicherungsdaten',total:'gesamt',
  newT:{fuel:'Neue Tankfüllung',expense:'Neue Ausgabe',service:'Neue Wartung',reminder:'Neue Erinnerung',vehicle:'Neues Fahrzeug'},editT:{fuel:'Tankfüllung bearbeiten',expense:'Ausgabe bearbeiten',service:'Wartung bearbeiten',reminder:'Erinnerung bearbeiten',vehicle:'Fahrzeug bearbeiten'},
  kind:{fuel:'Tanken',expense:'Ausgabe',service:'Wartung',reminder:'Erinnerung',vehicle:'Fahrzeug'},
@@ -251,8 +255,15 @@ try{(JSON.parse(localStorage.getItem(LS)||'[]')).forEach(o=>o&&o.id&&items.set(o
 let saveOk=true;
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify([...items.values()]));saveOk=true}catch(e){saveOk=false}};
 const clean=o=>{const c={...o};delete c._p;return c};
-function put(o){items.set(o.id,clean(o));saveLocal();render()}
-function del(id){items.delete(id);saveLocal();render()}
+function put(o){o=clean(o);o.u=Date.now();items.set(o.id,o);saveLocal();render();window.GL?.onChange?.(o)}
+function del(id){const t={id,kind:'deleted',u:Date.now()};items.set(id,t);saveLocal();render();window.GL?.onChange?.(t)}
+const live=()=>[...items.values()].filter(o=>o.kind!=='deleted');
+window.GL={
+  all:()=>[...items.values()],
+  merge(list){let ch=false;for(const r of list){if(!r||!r.id)continue;const l=items.get(r.id);if(!l||(r.u||0)>(l.u||0)){items.set(r.id,r);ch=true}}
+    if(ch){saveLocal();const sl=items.get('settings')?.lang;if(sl&&sl!==lang)setLang(sl,false);render()}},
+  sync:{state:'off'},refresh:()=>renderSync(),onChange:null,api:null
+};
 try{navigator.storage?.persist?.()}catch(e){}
 addEventListener('storage',e=>{if(e.key===LS){items=new Map();try{(JSON.parse(e.newValue||'[]')).forEach(o=>o&&o.id&&items.set(o.id,o))}catch(x){}render()}});
 
@@ -447,11 +458,13 @@ function renderRem(v){
 }
 
 function renderGarage(){
-  const L=T(),st=S(),vs=vehicles(),real=[...items.values()].map(clean);
+  const L=T(),st=S(),vs=vehicles(),real=live().map(clean);
   const opt=(list,cur,lab=x=>x)=>list.map(c=>`<option value="${esc(c)}"${c===cur?' selected':''}>${esc(lab(c))}</option>`).join('');
   $('view').innerHTML=`
   <div class="card list" style="padding:4px 12px">${vs.map(v=>{const s=stats(v);return `<button class="row" data-act="editv" data-id="${esc(v.id)}"><span class="ic fuel">${icon('vehicle')}</span><span class="t"><b>${esc(v.name||L.vehicleL)}</b><span>${esc([v.make,v.model,v.plate,v.fuel&&tc(v.fuel)].filter(Boolean).join(' · '))}</span></span><span class="amt">${nf(s.last)} ${esc(st.dist)}<span>${esc(money(s.total,0))} ${esc(L.total)}</span></span></button>`}).join('')}</div>
   <div class="acts"><button class="btn red" data-act="start">${esc(L.addVehicle)}</button></div>
+  <div class="sect"><h2>${esc(L.syncT)}</h2></div>
+  <div class="card" id="synccard"></div>
   <div class="sect"><h2>${esc(L.units)}</h2></div>
   <div class="card set">
     <label class="f">${esc(L.language)}<select id="s_lang">${opt(['de','en'],lang,x=>x==='de'?'Deutsch':'English')}</select></label>
@@ -467,7 +480,22 @@ function renderGarage(){
     <textarea class="io" id="io" aria-label="${esc(L.backupData)}" spellcheck="false">${esc(JSON.stringify(real))}</textarea>
     <div class="acts"><button class="btn ghost" data-act="copy">${esc(L.copyBackup)}</button><button class="btn ghost" data-act="import">${esc(L.importPasted)}</button></div>
   </div>`;
-  renderStatus();
+  renderStatus();renderSync();
+}
+function renderSync(){
+  const el=$('synccard');if(!el)return;
+  const L=T(),s=window.GL.sync,msg=s.code?(L.errs[s.code]||s.code):'';
+  if(s.state==='out'&&$('s_email')){$('syncmsg').textContent=msg;$('syncmsg').className='hint'+(s.code&&s.code!=='reset-sent'?' warn':'');return}
+  if(s.state==='off'){el.innerHTML=`<p class="mute" style="margin:0">${esc(L.syncOff)}</p>`;return}
+  if(s.state==='out'){el.innerHTML=`<p class="mute small" style="margin:0 0 12px">${esc(L.syncOut)}</p>
+    <form id="syncform" class="fields" novalidate><label class="f w">${esc(L.email)}<input id="s_email" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></label>
+    <label class="f w">${esc(L.password)}<input id="s_pw" type="password" autocomplete="current-password"></label>
+    <p class="hint" id="syncmsg"></p>
+    <div class="acts" style="grid-column:1/-1;margin-top:0"><button type="submit" class="btn red">${esc(L.signIn)}</button><button type="button" class="btn ghost" data-act="signup">${esc(L.signUp)}</button></div>
+    <button type="button" class="chip" style="grid-column:1/-1;justify-self:start" data-act="reset">${esc(L.forgot)}</button></form>`;
+    renderSync();return}
+  const txt=s.state==='ok'?L.syncOk(s.email||''):s.state==='syncing'?L.syncing:s.state==='offline'?L.syncOffline:s.state==='loading'?L.syncLoading:L.syncErr+msg;
+  el.innerHTML=`<p class="status ${s.state==='ok'?'cloud':''}" style="margin:0 0 12px"><i></i>${esc(txt)}</p>${s.email?`<button class="btn ghost" data-act="signout">${esc(L.signOut)}</button>`:''}`;
 }
 
 /* ---------- sheet (forms) ---------- */
@@ -555,8 +583,14 @@ document.addEventListener('click',e=>{
     put(n)}
   else if(a==='hf'){hFilter=b.dataset.k;render()}
   else if(a==='copy'){const t=$('io').value;try{navigator.clipboard.writeText(t).then(()=>b.textContent=L.copied,()=>{$('io').select();b.textContent=L.selectCopy})}catch(x){$('io').select();b.textContent=L.selectCopy}}
+  else if(a==='signup'||a==='reset'||a==='signout'){
+    const api=window.GL.api;if(!api)return;
+    if(a==='signout')api.signOut();
+    else if(a==='reset')api.reset($('s_email').value);
+    else api.signUp($('s_email').value,$('s_pw').value);
+  }
   else if(a==='export'){
-    const data=JSON.stringify([...items.values()].map(clean),null,1),name='garage-log-'+today()+'.json';
+    const data=JSON.stringify(live().map(clean),null,1),name='garage-log-'+today()+'.json';
     const file=new File([data],name,{type:'application/json'});
     const done=()=>b.textContent=L.exported;
     if(navigator.canShare?.({files:[file]}))navigator.share({files:[file],title:name}).then(done,()=>{});
@@ -569,7 +603,7 @@ document.addEventListener('click',e=>{
     arr.filter(o=>o&&typeof o==='object'&&o.id&&o.kind).forEach(o=>put(o));b.textContent=L.imported;b.dataset.arm='';
   }
 });
-document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();save()}});
+document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();save()}if(e.target.id==='syncform'){e.preventDefault();window.GL.api?.signIn($('s_email').value,$('s_pw').value)}});
 document.addEventListener('input',e=>{
   if(e.target.id==='hq'){hQuery=e.target.value;renderHistory(curV())}
   else if(e.target.closest('#form')){fuelCalc(e);
@@ -595,6 +629,7 @@ start();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
+<script type="module" src="sync.js"></script>
 
 </body>
 </html>
