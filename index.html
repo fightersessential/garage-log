@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Garage log">
+<meta name="theme-color" content="#d5dbe0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Garage log</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#566170,#9aa4ad);--line:light-dark(#c2c9d0,#30363c);--red:#e8251a;--cl:#0b0d0f;--srv:#e8251a;--exp:light-dark(#8a96a3,#6d7883);--fuel:light-dark(#0b0d0f,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:22px;margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:12px 16px calc(110px + env(safe-area-inset-bottom))}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.scroll{overflow-x:auto}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.top h1{font-size:clamp(28px,6vw,44px);flex:1 1 auto}
+.vsel{appearance:none;border:0;background:var(--panel);border-radius:999px;padding:10px 36px 10px 14px;min-height:44px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+.status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--exp);display:inline-block}
+.status.cloud i{background:#2fae5b}
+.demo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cl);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.demo p{margin:0;flex:1 1 220px;font-size:15px}
+.btn{border:0;border-radius:999px;min-height:44px;padding:10px 18px;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+</style>
+<main id="app">
+  <div class="top">
+    <h1 id="title">Garage log</h1>
+    <select class="vsel" id="vsel" aria-label="Vehicle"></select>
+  </div>
+  <div id="demo"></div>
+  <div id="view"></div>
+</main>
+
+<style>
+.hero{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+.cluster{background:var(--cl);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.cluster:has(.spark i){min-height:300px}
+.cluster .lab{font-size:13px;color:#a9b3bc}
+.big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(72px,18vw,120px);line-height:.9;letter-spacing:-.02em}
+.big small{font-size:20px;font-weight:600;color:#a9b3bc;letter-spacing:0;margin-left:6px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:auto}
+.spark i{flex:1;background:#3a434b;border-radius:3px 3px 0 0;min-height:4px}
+.spark i.best{background:#fff}.spark i.worst{background:var(--red)}
+.strips{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.strip{background:var(--panel);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.strip.wide{grid-column:1/-1}
+.strip b{font-family:"Inter Tight",sans-serif;font-size:clamp(24px,5vw,32px);line-height:1.1}
+.strip span{font-size:13px;color:var(--mute)}
+.strip .up{color:var(--red)}
+.strip.alert{box-shadow:inset 4px 0 0 var(--red)}
+</style>
+
+<style>
+.grid2{display:grid;gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.months{display:flex;gap:8px;align-items:flex-end;height:180px}
+.mcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.mbar{flex:1;width:100%;max-width:56px;display:flex;flex-direction:column-reverse}
+.mbar i{display:block;width:100%}
+.mbar i:last-child{border-radius:4px 4px 0 0}
+.mcol span{font-size:13px;color:var(--mute)}
+.mcol b{font-size:13px;font-weight:600}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.cat .bar{grid-column:1/-1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:4px}
+</style>
+
+<style>
+.list{display:flex;flex-direction:column}
+.row{display:flex;gap:12px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;width:100%;min-height:56px}
+.row:last-child{border-bottom:0}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--bg)}
+.ic.fuel{background:var(--ink);color:var(--bg)}.ic.service{background:var(--red);color:#fff}
+.row .t{flex:1;display:flex;flex-direction:column}
+.row .t b{font-weight:600}
+.row .t span{font-size:13px;color:var(--mute)}
+.row .amt{font-weight:600;text-align:end;white-space:nowrap}
+.row .amt span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:16px 4px 4px;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--panel);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{width:100%;border:0;border-radius:12px;padding:12px 14px;font-size:16px;background:var(--panel);margin-bottom:10px;min-height:44px}
+.pill{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.pill.due{background:var(--red);color:#fff}.pill.soon{background:var(--ink);color:var(--bg)}
+.empty{padding:28px 8px;text-align:center;color:var(--mute)}
+.sect{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
+.sect h2{margin:0}
+</style>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav div{display:flex;width:100%;max-width:560px;justify-content:space-between;align-items:center}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);text-decoration:none;min-width:56px;min-height:44px;justify-content:center;font-weight:500}
+.nav a[aria-current=page]{color:var(--ink)}
+.nav .add{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 18px rgb(232 37 26/.35)}
+.nav .add svg{width:28px;height:28px;stroke-width:2.4}
+</style>
+<nav class="nav" aria-label="Main"><div>
+  <a href="#home" data-v="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-t="home">Home</span></a>
+  <a href="#history" data-v="history"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span data-t="history">History</span></a>
+  <button class="add" data-act="add" aria-label="Add entry"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#reminders" data-v="reminders"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span data-t="reminders">Reminders</span></a>
+  <a href="#garage" data-v="garage"><svg class="i" viewBox="0 0 24 24"><path d="M3 16v-4l2.2-5h13.6l2.2 5v4zM3 16v3h3v-3M18 16v3h3v-3M7 12.5h.01M17 12.5h.01"/></svg><span data-t="garage">Garage</span></a>
+</div></nav>
+
+<style>
+.veil{position:fixed;inset:0;z-index:10;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center}
+.veil.open{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:20px}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sh h3{font-size:24px}
+.x{border:0;background:var(--bg);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;min-height:40px;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.f.w{grid-column:1/-1}
+.f input,.f select,.f textarea{font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none}
+.f.chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:46px}
+.f.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:-4px 0 0}
+.hint.warn{color:var(--red)}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:480px){.set{grid-template-columns:minmax(0,1fr)}}
+textarea.io{width:100%;min-height:120px;border:0;border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 ui-monospace,monospace}
+.vcard{display:flex;gap:12px;align-items:center}
+.vcard .t{flex:1}
+</style>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sheet">
+    <div class="sh"><h3 id="shTitle">Add</h3><button class="x" data-act="close" aria-label="Close">×</button></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addMonths=(s,n)=>{const d=pd(s);d.setMonth(d.getMonth()+n);return ds(d)};
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+
+/* ---------- language ---------- */
+const STR={
+en:{appTitle:'Garage log',home:'Home',history:'History',reminders:'Reminders',garage:'Garage',addEntry:'Add entry',vehicleL:'Vehicle',close:'Close',entryType:'Entry type',
+ sample:'Sample data. Add your own car to start your real log, saved on this device.',addMyCar:'Add my car',local:'Saved on this device. Export a backup now and then.',saveFail:'Could not save. Storage is full or blocked.',
+ noVehicle:'No vehicle yet.',addVehicle:'Add vehicle',avgCons:'Average consumption',intervals:n=>n===1?'1 full-tank interval':`${n} full-tank intervals`,needTwo:'Log two full-tank refuels to see consumption.',sparkKey:'Each bar is one fill-up. White is best, red is worst.',
+ odometer:'Odometer',spentMonth:'Spent this month',noLastMonth:'No spend last month',vsLast:'vs last month',costPer:u=>`Cost per ${u}`,allCostsOver:(d,u)=>`All costs over ${d} ${u}`,lastPrice:'Last fuel price',per:u=>`per ${u}`,noRefuels:'No refuels yet',
+ nextRem:'Next reminder',noneSet:'None set',remHint:'Tap to add one, e.g. oil change every 15,000 km',totalOn:n=>`Total spent on ${n}`,entries:n=>n===1?'1 entry':`${n} entries`,
+ lastSix:'Last six months',kFuel:'Fuel',kService:'Service',kExpense:'Expenses',whereMoney:'Where the money goes',nothing:'Nothing logged yet',recent:'Recent',seeAll:'See all',firstRefuel:'Tap + to log your first refuel',partial:'partial',
+ addFirst:'Add a vehicle first.',search:'Search station, category, note',all:'All',refuels:'Refuels',services:'Services',expenses:'Expenses',noMatch:'No entries match',
+ repeats:'repeats',due:'Due',soon:'Soon',done:'Done',planned:'Planned',noRems:'No reminders. Add oil changes, inspections, insurance renewals…',newRem:'New reminder',
+ dOver:d=>`${d} d overdue`,today:'today',inD:d=>`in ${d} d`,distOver:(d,u)=>`${d} ${u} over`,inDist:(d,u)=>`in ${d} ${u}`,noDue:'No due date',
+ units:'Units',currency:'Currency',distance:'Distance',volume:'Volume',language:'Language',backup:'Backup',records:n=>`${n} records. Export a backup file to iCloud Drive or Files, or import one. You can also copy or paste the text below.`,exportFile:'Export backup file',importFile:'Import backup file',exported:'Exported',
+ copyBackup:'Copy backup',importPasted:'Import pasted',copied:'Copied',selectCopy:'Select all and copy',invalid:'Not valid backup data',tapImport:n=>`Tap again to import ${n} records`,imported:'Imported',backupData:'Backup data',total:'total',
+ newT:{fuel:'New refuel',expense:'New expense',service:'New service',reminder:'New reminder',vehicle:'New vehicle'},editT:{fuel:'Edit refuel',expense:'Edit expense',service:'Edit service',reminder:'Edit reminder',vehicle:'Edit vehicle'},
+ kind:{fuel:'Refuel',expense:'Expense',service:'Service',reminder:'Reminder',vehicle:'Vehicle'},
+ f:{date:'Date',odo:'Odometer',vol:'Volume',price:'Price per unit',total:'Total cost',full:'Filled the tank to full',station:'Station',note:'Note',amount:'Amount',cat:'Category',odoOpt:'Odometer (optional)',type:'Type',cost:'Cost',noteSrv:'Note, workshop, parts',title:'What',dueDate:'Due date',dueOdo:'Due at odometer',repM:'Repeat every (months)',repK:'Repeat every (distance)',name:'Name',make:'Make',model:'Model',plate:'Plate',fuelType:'Fuel',odo0:'Starting odometer'},
+ lastOdo:(n,u)=>`Last odometer: ${n} ${u}`,lower:' · this is lower, check the reading',addCarFirst:'Add your car first, then log refuels and costs.',del:'Delete',save:'Save',tapDel:'Tap again to delete',tapDelN:n=>`Tap again: deletes ${n} entries too`,
+ myCar:'My car',reminderDef:'Reminder',
+ cat:{Insurance:'Insurance',Parking:'Parking',Tolls:'Tolls',Tax:'Tax','Car wash':'Car wash',Fine:'Fine',Financing:'Financing',Accessories:'Accessories',Other:'Other','Oil change':'Oil change',Tires:'Tires',Brakes:'Brakes',Inspection:'Inspection',Battery:'Battery',Filters:'Filters',Repair:'Repair',Bodywork:'Bodywork',Petrol:'Petrol',Diesel:'Diesel',Electric:'Electric',Hybrid:'Hybrid',LPG:'LPG',CNG:'CNG'},
+ demo:{car:'My hatchback',hw:'Highway station',corner:'Corner station',oil:'Oil change',ins:'Insurance renewal'}},
+de:{appTitle:'Garagenbuch',home:'Start',history:'Verlauf',reminders:'Erinnerungen',garage:'Garage',addEntry:'Eintrag hinzufügen',vehicleL:'Fahrzeug',close:'Schließen',entryType:'Eintragsart',
+ sample:'Beispieldaten. Füge dein eigenes Auto hinzu, um dein echtes Logbuch zu starten. Es wird auf diesem Gerät gespeichert.',addMyCar:'Mein Auto hinzufügen',local:'Auf diesem Gerät gespeichert. Exportiere ab und zu eine Sicherung.',saveFail:'Speichern fehlgeschlagen. Speicher voll oder blockiert.',
+ noVehicle:'Noch kein Fahrzeug.',addVehicle:'Fahrzeug hinzufügen',avgCons:'Durchschnittsverbrauch',intervals:n=>n===1?'1 Intervall von Volltank zu Volltank':`${n} Intervalle von Volltank zu Volltank`,needTwo:'Erfasse zwei Vollbetankungen, um den Verbrauch zu sehen.',sparkKey:'Jeder Balken ist eine Tankfüllung. Weiß ist der beste, Rot der schlechteste Wert.',
+ odometer:'Kilometerstand',spentMonth:'Diesen Monat ausgegeben',noLastMonth:'Keine Ausgaben im Vormonat',vsLast:'ggü. Vormonat',costPer:u=>`Kosten pro ${u}`,allCostsOver:(d,u)=>`Alle Kosten über ${d} ${u}`,lastPrice:'Letzter Spritpreis',per:u=>`pro ${u}`,noRefuels:'Noch keine Tankvorgänge',
+ nextRem:'Nächste Erinnerung',noneSet:'Keine festgelegt',remHint:'Tippen zum Hinzufügen, z. B. Ölwechsel alle 15.000 km',totalOn:n=>`Gesamtausgaben für ${n}`,entries:n=>n===1?'1 Eintrag':`${n} Einträge`,
+ lastSix:'Letzte sechs Monate',kFuel:'Kraftstoff',kService:'Wartung',kExpense:'Ausgaben',whereMoney:'Wohin das Geld fließt',nothing:'Noch nichts erfasst',recent:'Zuletzt',seeAll:'Alle anzeigen',firstRefuel:'Tippe auf +, um deine erste Tankfüllung zu erfassen',partial:'Teilbetankung',
+ addFirst:'Füge zuerst ein Fahrzeug hinzu.',search:'Tankstelle, Kategorie, Notiz suchen',all:'Alle',refuels:'Tanken',services:'Wartungen',expenses:'Ausgaben',noMatch:'Keine passenden Einträge',
+ repeats:'wiederkehrend',due:'Fällig',soon:'Bald',done:'Erledigt',planned:'Geplant',noRems:'Keine Erinnerungen. Füge Ölwechsel, Inspektionen, TÜV oder Versicherung hinzu…',newRem:'Neue Erinnerung',
+ dOver:d=>`${d} T überfällig`,today:'heute',inD:d=>`in ${d} T`,distOver:(d,u)=>`${d} ${u} überschritten`,inDist:(d,u)=>`in ${d} ${u}`,noDue:'Kein Fälligkeitsdatum',
+ units:'Einheiten',currency:'Währung',distance:'Strecke',volume:'Menge',language:'Sprache',backup:'Sicherung',records:n=>`${n} Datensätze. Exportiere eine Sicherungsdatei nach iCloud Drive oder Dateien, oder importiere eine. Du kannst den Text unten auch kopieren oder einfügen.`,exportFile:'Sicherung exportieren',importFile:'Sicherung importieren',exported:'Exportiert',
+ copyBackup:'Sicherung kopieren',importPasted:'Eingefügtes importieren',copied:'Kopiert',selectCopy:'Alles markieren und kopieren',invalid:'Keine gültigen Sicherungsdaten',tapImport:n=>`Erneut tippen, um ${n} Datensätze zu importieren`,imported:'Importiert',backupData:'Sicherungsdaten',total:'gesamt',
+ newT:{fuel:'Neue Tankfüllung',expense:'Neue Ausgabe',service:'Neue Wartung',reminder:'Neue Erinnerung',vehicle:'Neues Fahrzeug'},editT:{fuel:'Tankfüllung bearbeiten',expense:'Ausgabe bearbeiten',service:'Wartung bearbeiten',reminder:'Erinnerung bearbeiten',vehicle:'Fahrzeug bearbeiten'},
+ kind:{fuel:'Tanken',expense:'Ausgabe',service:'Wartung',reminder:'Erinnerung',vehicle:'Fahrzeug'},
+ f:{date:'Datum',odo:'Kilometerstand',vol:'Menge',price:'Preis pro Einheit',total:'Gesamtbetrag',full:'Vollgetankt',station:'Tankstelle',note:'Notiz',amount:'Betrag',cat:'Kategorie',odoOpt:'Kilometerstand (optional)',type:'Art',cost:'Kosten',noteSrv:'Notiz, Werkstatt, Teile',title:'Was',dueDate:'Fällig am',dueOdo:'Fällig bei Kilometerstand',repM:'Wiederholen alle (Monate)',repK:'Wiederholen alle (Strecke)',name:'Name',make:'Marke',model:'Modell',plate:'Kennzeichen',fuelType:'Kraftstoff',odo0:'Anfangskilometerstand'},
+ lastOdo:(n,u)=>`Letzter Kilometerstand: ${n} ${u}`,lower:' · niedriger als zuvor, bitte prüfen',addCarFirst:'Füge zuerst dein Auto hinzu, dann kannst du Tankvorgänge und Kosten erfassen.',del:'Löschen',save:'Speichern',tapDel:'Zum Löschen erneut tippen',tapDelN:n=>`Erneut tippen: löscht auch ${n} Einträge`,
+ myCar:'Mein Auto',reminderDef:'Erinnerung',
+ cat:{Insurance:'Versicherung',Parking:'Parken',Tolls:'Maut',Tax:'Kfz-Steuer','Car wash':'Autowäsche',Fine:'Bußgeld',Financing:'Finanzierung',Accessories:'Zubehör',Other:'Sonstiges','Oil change':'Ölwechsel',Tires:'Reifen',Brakes:'Bremsen',Inspection:'Inspektion / TÜV',Battery:'Batterie',Filters:'Filter',Repair:'Reparatur',Bodywork:'Karosserie',Petrol:'Benzin',Diesel:'Diesel',Electric:'Elektro',Hybrid:'Hybrid',LPG:'Autogas (LPG)',CNG:'Erdgas (CNG)'},
+ demo:{car:'Mein Kompaktwagen',hw:'Autobahn-Tankstelle',corner:'Tankstelle um die Ecke',oil:'Ölwechsel',ins:'Versicherung verlängern'}}
+};
+const detect=()=>{try{const l=localStorage.getItem('garagelog.lang');if(l==='de'||l==='en')return l}catch(e){}return /^de\b/i.test(navigator.language||'')?'de':'en'};
+let lang=detect();
+const T=()=>STR[lang];
+const tc=k=>T().cat[k]||k;
+const LOC=()=>lang==='de'?'de-DE':undefined;
+const nf=(n,d=0)=>Number(n||0).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const fixed=(n,d)=>{const s=Number(n).toFixed(d);return lang==='de'?s.replace('.',','):s};
+const fdate=(s,o)=>pd(s).toLocaleDateString(LOC(),o);
+
+const IC={
+ fuel:'<path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 20h12M6 8h6M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+ service:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ expense:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4"/>',
+ reminder:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+ vehicle:'<path d="M3 16v-4l2.2-5h13.6l2.2 5v4zM3 16v3h3v-3M18 16v3h3v-3M7 12.5h.01M17 12.5h.01"/>'
+};
+const icon=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const EXP=['Insurance','Parking','Tolls','Tax','Car wash','Fine','Financing','Accessories','Other'];
+const SRV=['Oil change','Tires','Brakes','Inspection','Battery','Filters','Repair','Bodywork','Other'];
+const FUELS=['Petrol','Diesel','Electric','Hybrid','LPG','CNG'];
+
+/* ---------- storage (on this device) ---------- */
+const LS='garagelog.v1';
+let items=new Map();
+try{(JSON.parse(localStorage.getItem(LS)||'[]')).forEach(o=>o&&o.id&&items.set(o.id,o))}catch(e){}
+let saveOk=true;
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify([...items.values()]));saveOk=true}catch(e){saveOk=false}};
+const clean=o=>{const c={...o};delete c._p;return c};
+function put(o){items.set(o.id,clean(o));saveLocal();render()}
+function del(id){items.delete(id);saveLocal();render()}
+try{navigator.storage?.persist?.()}catch(e){}
+addEventListener('storage',e=>{if(e.key===LS){items=new Map();try{(JSON.parse(e.newValue||'[]')).forEach(o=>o&&o.id&&items.set(o.id,o))}catch(x){}render()}});
+
+/* ---------- sample data (shown only until you add a vehicle) ---------- */
+function makeDemo(){
+  const D=T().demo,m=new Map(),v='demo-v',t=today();let odo=41200;
+  m.set(v,{id:v,kind:'vehicle',name:D.car,make:'',model:'1.4',plate:'',fuel:'Petrol',odo0:41200});
+  for(let i=16;i>=0;i--){
+    const date=ds(new Date(pd(t).getTime()-i*13*864e5));
+    const dist=520+Math.round(Math.sin(i*1.7)*90);odo+=dist;
+    const vol=+(dist*(6.1+Math.cos(i*1.3)*0.55)/100).toFixed(2),price=+(1.72+Math.sin(i/3)*0.08).toFixed(3);
+    m.set('df'+i,{id:'df'+i,kind:'fuel',vid:v,date,odo,vol,price,total:+(vol*price).toFixed(2),full:true,station:i%3?D.hw:D.corner,note:''});
+  }
+  const back=k=>ds(new Date(pd(t).getTime()-k*864e5));
+  [['Insurance',412,150],['Parking',18,40],['Car wash',14,70],['Tolls',22,25],['Parking',9,8]].forEach(([cat,a,k],i)=>m.set('de'+i,{id:'de'+i,kind:'expense',vid:v,date:back(k),odo:0,cat,amount:a,note:''}));
+  [['Oil change',129,120,odo-3600],['Tires',380,60,odo-1900],['Inspection',95,20,odo-500]].forEach(([cat,a,k,o],i)=>m.set('ds'+i,{id:'ds'+i,kind:'service',vid:v,date:back(k),odo:o,cat,amount:a,note:''}));
+  m.set('dr0',{id:'dr0',kind:'reminder',vid:v,title:D.oil,dueDate:'',dueOdo:odo+400,repeatKm:15000,repeatMonths:0,done:false,note:''});
+  m.set('dr1',{id:'dr1',kind:'reminder',vid:v,title:D.ins,dueDate:addMonths(t,7),dueOdo:0,repeatKm:0,repeatMonths:12,done:false,note:''});
+  return m;
+}
+let DEMO=makeDemo();
+
+/* ---------- model ---------- */
+let view='home',sheet=null;
+const isDemo=()=>![...items.values()].some(o=>o.kind==='vehicle');
+const all=()=>isDemo()?DEMO:items;
+const S=()=>({cur:'€',dist:'km',vol:'L',vid:'',...(items.get('settings')||{})});
+const vehicles=()=>[...all().values()].filter(o=>o.kind==='vehicle').sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+const curV=()=>{const vs=vehicles(),id=isDemo()?'demo-v':S().vid;return vs.find(v=>v.id===id)||vs[0]};
+const of=(vid,kinds)=>[...all().values()].filter(o=>o.vid===vid&&kinds.includes(o.kind));
+const cost=e=>e.kind==='fuel'?num(e.total):num(e.amount);
+const money=(n,d=2)=>{const c=S().cur.trim();return lang==='de'?nf(n,d)+'\u00a0'+c:c+(c.length>1?'\u00a0':'')+nf(n,d)};
+const sortEntries=a=>a.sort((x,y)=>(y.date||'').localeCompare(x.date||'')||num(y.odo)-num(x.odo));
+
+function stats(v){
+  const st=S(),es=of(v.id,['fuel','expense','service']);
+  const odos=es.map(e=>num(e.odo)).filter(n=>n>0);
+  const last=Math.max(num(v.odo0),...odos,0);
+  const first=num(v.odo0)>0?num(v.odo0):(odos.length?Math.min(...odos):last);
+  const fuels=es.filter(e=>e.kind==='fuel'&&num(e.odo)>0).sort((a,b)=>num(a.odo)-num(b.odo)||(a.date||'').localeCompare(b.date||''));
+  const segs=[],per=new Map();let j=-1;
+  fuels.forEach((f,i)=>{
+    if(!f.full)return;
+    if(j>=0){const dist=num(f.odo)-num(fuels[j].odo);let vol=0;for(let k=j+1;k<=i;k++)vol+=num(fuels[k].vol);
+      if(dist>0&&vol>0){segs.push({vol,dist,id:f.id});per.set(f.id,{vol,dist})}}
+    j=i;
+  });
+  const sv=segs.reduce((a,s)=>a+s.vol,0),sd=segs.reduce((a,s)=>a+s.dist,0);
+  const total=es.reduce((a,e)=>a+cost(e),0);
+  const t=today(),mk=t.slice(0,7),pm=addMonths(t.slice(0,7)+'-01',-1).slice(0,7);
+  const month=es.filter(e=>(e.date||'').startsWith(mk)).reduce((a,e)=>a+cost(e),0);
+  const prev=es.filter(e=>(e.date||'').startsWith(pm)).reduce((a,e)=>a+cost(e),0);
+  const lastFuel=[...fuels].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+  return {es,last,first,segs,per,avg:sd?cons(sv,sd):null,total,cpd:last-first>0?total/(last-first):null,month,prev,lastFuel,st};
+}
+function cons(vol,dist){const st=S();return st.dist==='mi'?{v:dist/vol,u:'mi/'+st.vol,low:false}:{v:vol/dist*100,u:st.vol+'/100 km',low:true}}
+
+function remState(r,last){
+  const L=T();
+  if(r.done)return {k:'done',t:L.done};
+  const t=today(),bits=[];let k='ok';
+  if(r.dueDate){const d=days(t,r.dueDate);bits.push(d<0?L.dOver(-d):d===0?L.today:L.inD(d));if(d<=0)k='due';else if(d<=30&&k!=='due')k='soon'}
+  if(num(r.dueOdo)>0){const d=num(r.dueOdo)-last,u=S().dist;bits.push(d<=0?L.distOver(nf(-d),u):L.inDist(nf(d),u));if(d<=0)k='due';else if(d<=1000&&k!=='due')k='soon'}
+  return {k,t:bits.join(' · ')||L.noDue};
+}
+const rank={due:0,soon:1,ok:2,done:3};
+
+function setLang(l,persist=true){
+  if(l!=='de'&&l!=='en')return;
+  lang=l;document.documentElement.lang=l;
+  try{localStorage.setItem('garagelog.lang',l)}catch(e){}
+  DEMO=makeDemo();
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T()[e.dataset.t]);
+  document.querySelector('.nav .add')?.setAttribute('aria-label',T().addEntry);
+  $('vsel')?.setAttribute('aria-label',T().vehicleL);
+  document.querySelector('[data-act=close]')?.setAttribute('aria-label',T().close);
+  if(persist&&!isDemo())put({...S(),id:'settings',kind:'settings',lang:l});
+  $('view').innerHTML='';
+}
+
+/* ---------- render ---------- */
+function renderStatus(){
+  const el=$('stat');if(!el)return;
+  el.className='status '+(saveOk?'cloud':'');
+  el.innerHTML='<i></i>'+esc(saveOk?T().local:T().saveFail);
+}
+function render(){
+  const L=T(),v=curV(),vs=vehicles();
+  $('vsel').innerHTML=vs.map(x=>`<option value="${esc(x.id)}"${v&&x.id===v.id?' selected':''}>${esc(x.name||L.vehicleL)}</option>`).join('');
+  $('vsel').style.display=vs.length>1?'':'none';
+  $('title').textContent=view==='garage'?L.garage:view==='history'?L.history:view==='reminders'?L.reminders:(v?.name||L.appTitle);
+  $('demo').innerHTML=isDemo()?`<div class="demo"><p>${esc(L.sample)}</p><button class="btn red" data-act="start">${esc(L.addMyCar)}</button></div>`:'';
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(view==='history')return renderHistory(v);
+  if(view==='reminders')return renderRem(v);
+  if(view==='garage')return renderGarage();
+  renderHome(v);
+}
+
+function row(e,s){
+  const L=T(),u=S().dist;
+  const title=e.kind==='fuel'?(e.station||L.kind.fuel):e.cat?tc(e.cat):L.kind[e.kind];
+  const sub=fdate(e.date,{day:'numeric',month:'short',year:'numeric'})+(num(e.odo)?` · ${nf(e.odo)} ${u}`:'');
+  let extra='';
+  if(e.kind==='fuel'){const p=s.per.get(e.id);extra=`${nf(e.vol,2)} ${esc(S().vol)}`+(p?` · ${nf(cons(p.vol,p.dist).v,1)}`:'')+(e.full?'':' · '+esc(L.partial))}
+  else if(e.note)extra=esc(String(e.note).slice(0,40));
+  return `<button class="row" data-act="edit" data-id="${esc(e.id)}"><span class="ic ${e.kind}">${icon(e.kind)}</span><span class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></span><span class="amt">${esc(money(cost(e)))}<span>${extra}</span></span></button>`;
+}
+
+function renderHome(v){
+  const L=T();
+  if(!v){$('view').innerHTML=`<div class="card empty">${esc(L.noVehicle)}<br><br><button class="btn red" data-act="start">${esc(L.addVehicle)}</button></div>`;return}
+  const s=stats(v),st=s.st,du=esc(st.dist);
+  const segs=s.segs.slice(-14),cv=segs.map(x=>cons(x.vol,x.dist).v);
+  const mx=Math.max(...cv,1),mn=Math.min(...cv);
+  const best=s.avg?.low?mn:Math.max(...cv),worst=s.avg?.low?Math.max(...cv):mn;
+  const spark=segs.length>1?cv.map(c=>`<i class="${c===best?'best':c===worst?'worst':''}" style="height:${Math.max(6,(c/mx)*100)}%" title="${nf(c,1)}"></i>`).join(''):'';
+  const delta=s.prev?((s.month-s.prev)/s.prev*100):null;
+  const rems=of(v.id,['reminder']).map(r=>({r,s:remState(r,s.last)})).filter(x=>x.s.k!=='done').sort((a,b)=>rank[a.s.k]-rank[b.s.k]);
+  const nr=rems[0],lf=s.lastFuel;
+  const t=today(),ms=[];
+  for(let i=5;i>=0;i--){const k=addMonths(t.slice(0,7)+'-01',-i).slice(0,7);const es=s.es.filter(e=>(e.date||'').startsWith(k));
+    const sum=kind=>es.filter(e=>e.kind===kind).reduce((a,e)=>a+cost(e),0);
+    ms.push({k,f:sum('fuel'),sv:sum('service'),x:sum('expense')})}
+  const mmax=Math.max(...ms.map(m=>m.f+m.sv+m.x),1);
+  const months=ms.map(m=>{const tot=m.f+m.sv+m.x,h=tot/mmax*100;
+    return `<div class="mcol"><b>${tot?esc(money(tot,0)):''}</b><div class="mbar"><div style="height:${h}%;display:flex;flex-direction:column-reverse">${[['f','var(--fuel)'],['sv','var(--srv)'],['x','var(--exp)']].map(([k,c])=>m[k]?`<i style="flex:${m[k]};background:${c}"></i>`:'').join('')}</div></div><span>${esc(fdate(m.k+'-01',{month:'short'}))}</span></div>`}).join('');
+  const cm=new Map();s.es.forEach(e=>{const k=e.kind==='fuel'?L.kFuel:e.cat?tc(e.cat):L.kind[e.kind];const o=cm.get(k)||{a:0,kind:e.kind};o.a+=cost(e);cm.set(k,o)});
+  const cats=[...cm].sort((a,b)=>b[1].a-a[1].a).slice(0,7),cmax=cats[0]?.[1].a||1;
+  const catHtml=cats.map(([k,o])=>`<div class="cat"><span>${esc(k)}</span><b>${esc(money(o.a,0))} <span class="mute small">${nf(o.a/(s.total||1)*100)}%</span></b><div class="bar"><i style="width:${o.a/cmax*100}%;background:${o.kind==='fuel'?'var(--fuel)':o.kind==='service'?'var(--srv)':'var(--exp)'}"></i></div></div>`).join('');
+  const recent=sortEntries([...s.es]).slice(0,5);
+
+  $('view').innerHTML=`
+  <section class="hero">
+    <div class="cluster">
+      <span class="lab">${esc(L.avgCons)}${s.segs.length?' · '+esc(L.intervals(s.segs.length)):''}</span>
+      <div class="big">${s.avg?nf(s.avg.v,1):'–'}<small>${s.avg?esc(s.avg.u):''}</small></div>
+      ${s.avg?'':`<span class="lab">${esc(L.needTwo)}</span>`}
+      <div class="spark" aria-hidden="true">${spark}</div>
+      ${spark?`<span class="lab">${esc(L.sparkKey)}</span>`:''}
+    </div>
+    <div class="strips">
+      <div class="strip"><span>${esc(L.odometer)}</span><b>${nf(s.last)}</b><span>${du}</span></div>
+      <div class="strip"><span>${esc(L.spentMonth)}</span><b>${esc(money(s.month,0))}</b><span>${delta===null?esc(L.noLastMonth):`<span class="${delta>0?'up':''}">${delta>0?'+':''}${nf(delta)}%</span> ${esc(L.vsLast)}`}</span></div>
+      <div class="strip"><span>${esc(L.costPer(st.dist))}</span><b>${s.cpd?esc(money(s.cpd,2)):'–'}</b><span>${esc(L.allCostsOver(nf(s.last-s.first),st.dist))}</span></div>
+      <div class="strip"><span>${esc(L.lastPrice)}</span><b>${lf?esc(money(lf.price,3)):'–'}</b><span>${lf?esc(L.per(st.vol)+' · '+fdate(lf.date,{day:'numeric',month:'short'})):esc(L.noRefuels)}</span></div>
+      <button class="strip wide ${nr&&nr.s.k==='due'?'alert':''}" style="border:0;text-align:start" data-act="${nr?'edit':'newrem'}" ${nr?`data-id="${esc(nr.r.id)}"`:''}><span>${esc(L.nextRem)}</span><b>${nr?esc(nr.r.title):esc(L.noneSet)}</b><span>${nr?esc(nr.s.t):esc(L.remHint)}</span></button>
+      <div class="strip wide"><span>${esc(L.totalOn(v.name||L.vehicleL))}</span><b>${esc(money(s.total,0))}</b><span>${esc(L.entries(s.es.length))}</span></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card"><h2>${esc(L.lastSix)}</h2><div class="months">${months}</div>
+      <div class="key"><span><i style="background:var(--fuel)"></i>${esc(L.kFuel)}</span><span><i style="background:var(--srv)"></i>${esc(L.kService)}</span><span><i style="background:var(--exp)"></i>${esc(L.kExpense)}</span></div></div>
+    <div class="card"><h2>${esc(L.whereMoney)}</h2><div class="cats">${catHtml||`<div class="empty">${esc(L.nothing)}</div>`}</div></div>
+  </div>
+  <div class="sect"><h2>${esc(L.recent)}</h2><a href="#history" class="mute small">${esc(L.seeAll)}</a></div>
+  <div class="card list" style="padding:4px 12px">${recent.map(e=>row(e,s)).join('')||`<div class="empty">${esc(L.firstRefuel)}</div>`}</div>`;
+}
+
+let hFilter='all',hQuery='';
+function renderHistory(v){
+  const L=T();
+  if(!v){$('view').innerHTML=`<div class="card empty">${esc(L.addFirst)}</div>`;return}
+  if(!$('hlist')){
+    $('view').innerHTML=`<input class="search" id="hq" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}">
+    <div class="chips" id="hchips">${[['all',L.all],['fuel',L.refuels],['service',L.services],['expense',L.expenses]].map(([k,l])=>`<button class="chip" data-act="hf" data-k="${k}">${esc(l)}</button>`).join('')}</div>
+    <div class="card list" id="hlist" style="padding:4px 12px"></div>`;
+    $('hq').value=hQuery;
+  }
+  document.querySelectorAll('#hchips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===hFilter));
+  const s=stats(v),q=hQuery.trim().toLowerCase();
+  const es=sortEntries(s.es.filter(e=>(hFilter==='all'||e.kind===hFilter)&&(!q||[e.station,e.cat,e.cat&&tc(e.cat),e.note,L.kind[e.kind]].join(' ').toLowerCase().includes(q))));
+  let html='',cur='';
+  es.forEach(e=>{const k=(e.date||'').slice(0,7);if(k!==cur){cur=k;const tot=es.filter(x=>(x.date||'').startsWith(k)).reduce((a,x)=>a+cost(x),0);
+    html+=`<div class="mhead"><span>${esc(fdate(k+'-01',{month:'long',year:'numeric'}))}</span><span>${esc(money(tot))}</span></div>`}
+    html+=row(e,s)});
+  $('hlist').innerHTML=html||`<div class="empty">${esc(L.noMatch)}</div>`;
+}
+
+function renderRem(v){
+  const L=T();
+  if(!v){$('view').innerHTML=`<div class="card empty">${esc(L.addFirst)}</div>`;return}
+  const s=stats(v),rs=of(v.id,['reminder']).map(r=>({r,s:remState(r,s.last)})).sort((a,b)=>rank[a.s.k]-rank[b.s.k]||(a.r.dueDate||'9').localeCompare(b.r.dueDate||'9'));
+  const pill={due:L.due,soon:L.soon,done:L.done,ok:L.planned};
+  $('view').innerHTML=`<div class="card list" style="padding:4px 12px">${rs.map(({r,s:x})=>`
+    <div class="row" style="cursor:default"><span class="ic">${icon('reminder')}</span>
+      <button class="t" style="border:0;background:none;text-align:start;padding:0" data-act="edit" data-id="${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(x.t)}${num(r.repeatKm)||num(r.repeatMonths)?' · '+esc(L.repeats):''}</span></button>
+      <span class="pill ${x.k}">${esc(pill[x.k])}</span>
+      ${x.k!=='done'?`<button class="btn ghost" style="min-height:40px;padding:6px 12px" data-act="done" data-id="${esc(r.id)}">${esc(L.done)}</button>`:''}
+    </div>`).join('')||`<div class="empty">${esc(L.noRems)}</div>`}</div>
+  <div class="acts"><button class="btn red" data-act="newrem">${esc(L.newRem)}</button></div>`;
+}
+
+function renderGarage(){
+  const L=T(),st=S(),vs=vehicles(),real=[...items.values()].map(clean);
+  const opt=(list,cur,lab=x=>x)=>list.map(c=>`<option value="${esc(c)}"${c===cur?' selected':''}>${esc(lab(c))}</option>`).join('');
+  $('view').innerHTML=`
+  <div class="card list" style="padding:4px 12px">${vs.map(v=>{const s=stats(v);return `<button class="row" data-act="editv" data-id="${esc(v.id)}"><span class="ic fuel">${icon('vehicle')}</span><span class="t"><b>${esc(v.name||L.vehicleL)}</b><span>${esc([v.make,v.model,v.plate,v.fuel&&tc(v.fuel)].filter(Boolean).join(' · '))}</span></span><span class="amt">${nf(s.last)} ${esc(st.dist)}<span>${esc(money(s.total,0))} ${esc(L.total)}</span></span></button>`}).join('')}</div>
+  <div class="acts"><button class="btn red" data-act="start">${esc(L.addVehicle)}</button></div>
+  <div class="sect"><h2>${esc(L.units)}</h2></div>
+  <div class="card set">
+    <label class="f">${esc(L.language)}<select id="s_lang">${opt(['de','en'],lang,x=>x==='de'?'Deutsch':'English')}</select></label>
+    <label class="f">${esc(L.currency)}<select id="s_cur">${opt(['€','$','£','CHF','kr','zł','¥'],st.cur.trim())}</select></label>
+    <label class="f">${esc(L.distance)}<select id="s_dist">${opt(['km','mi'],st.dist)}</select></label>
+    <label class="f">${esc(L.volume)}<select id="s_vol">${opt(['L','gal','kWh'],st.vol)}</select></label>
+  </div>
+  <div class="sect"><h2>${esc(L.backup)}</h2></div>
+  <div class="card">
+    <p class="status" id="stat" style="margin:0 0 10px"></p>
+    <p class="mute small" style="margin:0 0 10px">${esc(L.records(real.length))}</p>
+    <div class="acts" style="margin-top:0;margin-bottom:14px"><button class="btn red" data-act="export">${esc(L.exportFile)}</button><label class="btn" style="display:inline-flex;align-items:center;justify-content:center;flex:1">${esc(L.importFile)}<input type="file" id="ifile" accept=".json,application/json" hidden></label></div>
+    <textarea class="io" id="io" aria-label="${esc(L.backupData)}" spellcheck="false">${esc(JSON.stringify(real))}</textarea>
+    <div class="acts"><button class="btn ghost" data-act="copy">${esc(L.copyBackup)}</button><button class="btn ghost" data-act="import">${esc(L.importPasted)}</button></div>
+  </div>`;
+  renderStatus();
+}
+
+/* ---------- sheet (forms) ---------- */
+const F={
+  fuel:[['date','date','date'],['odo','odo','num'],['vol','vol','num'],['price','price','num'],['total','total','num'],['full','full','chk'],['station','station','text','w'],['note','note','text','w']],
+  expense:[['date','date','date'],['amount','amount','num'],['cat','cat','sel:EXP','w'],['odo','odoOpt','num','w'],['note','note','text','w']],
+  service:[['date','date','date'],['odo','odo','num'],['cat','type','sel:SRV'],['amount','cost','num'],['note','noteSrv','text','w']],
+  reminder:[['title','title','text','w'],['dueDate','dueDate','date'],['dueOdo','dueOdo','num'],['repeatMonths','repM','num'],['repeatKm','repK','num'],['note','note','text','w']],
+  vehicle:[['name','name','text','w'],['make','make','text'],['model','model','text'],['plate','plate','text'],['fuel','fuelType','sel:FUELS'],['odo0','odo0','num','w']]
+};
+const SEL={EXP,SRV,FUELS};
+function field([k,lk,t,w],o){
+  const v=o[k]??'',id='f_'+k,l=esc(T().f[lk]);
+  if(t==='chk')return `<label class="f chk ${w||''}"><input type="checkbox" id="${id}"${v?' checked':''}>${l}</label>`;
+  if(t.startsWith('sel:'))return `<label class="f ${w||''}">${l}<select id="${id}">${SEL[t.slice(4)].map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(tc(x))}</option>`).join('')}</select></label>`;
+  const unit=['odo','dueOdo','odo0','repeatKm'].includes(k)?` (${esc(S().dist)})`:k==='vol'?` (${esc(S().vol)})`:'';
+  const val=t==='num'?(v===''||v===0?'':(lang==='de'?String(v).replace('.',','):String(v))):v;
+  return `<label class="f ${w||''}">${l}${unit}<input id="${id}" ${t==='num'?'type="text" inputmode="decimal"':t==='date'?'type="date"':'type="text"'} value="${esc(val)}" autocomplete="off"></label>`;
+}
+function openSheet(kind,o){
+  const L=T(),v=curV();
+  if(isDemo()&&kind!=='vehicle'){kind='vehicle';o=null}
+  const isNew=!o;
+  o=o?{...o}:{kind,id:uid(),vid:v?.id,date:today(),full:true,cat:kind==='expense'?EXP[0]:SRV[0],fuel:'Petrol',done:false};
+  sheet={kind,id:o.id,isNew,obj:o,arm:false};
+  $('shTitle').textContent=(isNew?L.newT:L.editT)[kind];
+  const seg=isNew&&kind!=='vehicle'?`<div class="seg" role="group" aria-label="${esc(L.entryType)}">${['fuel','service','expense','reminder'].map(k=>`<button type="button" data-act="kind" data-k="${k}" aria-pressed="${k===kind}">${esc(L.kind[k])}</button>`).join('')}</div>`:'';
+  const s=v&&kind!=='vehicle'&&!isDemo()?stats(v):null;
+  const hint=s&&(kind==='fuel'||kind==='service')?`<p class="hint" id="odoHint">${esc(L.lastOdo(nf(s.last),S().dist))}</p>`:'';
+  const note=isDemo()?`<p class="hint" style="margin-bottom:12px">${esc(L.addCarFirst)}</p>`:'';
+  $('shBody').innerHTML=`${note}${seg}<form id="form" novalidate><div class="fields">${F[kind].map(f=>field(f,o)).join('')}${hint}</div>
+    <div class="acts">${!isNew?`<button type="button" class="btn ghost" data-act="del">${esc(L.del)}</button>`:''}<button type="submit" class="btn red">${esc(L.save)}</button></div></form>`;
+  $('veil').classList.add('open');
+}
+function readForm(){
+  if(!sheet)return {};
+  const o={};F[sheet.kind].forEach(([k,,t])=>{const e=$('f_'+k);if(e)o[k]=t==='chk'?e.checked:e.value});
+  return o;
+}
+function closeSheet(){$('veil').classList.remove('open');sheet=null}
+
+function fuelCalc(e){
+  if(!sheet||sheet.kind!=='fuel')return;
+  const id=e.target.id,vol=num($('f_vol').value),pr=num($('f_price').value),tot=num($('f_total').value);
+  if((id==='f_vol'||id==='f_price')&&vol&&pr)$('f_total').value=fixed(vol*pr,2);
+  else if(id==='f_total'&&vol&&tot)$('f_price').value=fixed(tot/vol,3);
+}
+
+function save(){
+  const L=T(),k=sheet.kind,r=readForm(),o={...sheet.obj,kind:k};
+  F[k].forEach(([f,,t])=>{o[f]=t==='num'?num(r[f]):t==='chk'?!!r[f]:String(r[f]||'').trim()});
+  if(k==='vehicle'){
+    if(!o.name)o.name=[o.make,o.model].filter(Boolean).join(' ')||L.myCar;delete o.vid;
+    const first=isDemo();put(o);
+    const st=S();if(!st.vid||sheet.isNew)put({...st,id:'settings',kind:'settings',vid:o.id,lang});
+    if(first)$('view').innerHTML='';
+  }else{
+    if(k==='fuel'&&!o.total&&o.vol&&o.price)o.total=+(o.vol*o.price).toFixed(2);
+    if(k==='reminder'&&!o.title)o.title=L.reminderDef;
+    if(k!=='reminder'&&!o.date)o.date=today();
+    o.vid=o.vid||curV()?.id;
+    put(o);
+  }
+  closeSheet();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const L=T(),a=b.dataset.act,id=b.dataset.id;
+  if(a==='add')openSheet('fuel');
+  else if(a==='start')openSheet('vehicle');
+  else if(a==='newrem')openSheet('reminder');
+  else if(a==='close')closeSheet();
+  else if(a==='kind'){const keep=readForm();openSheet(b.dataset.k);['date','odo','note'].forEach(k=>{if($('f_'+k)&&keep[k])$('f_'+k).value=keep[k]})}
+  else if(a==='edit'){const o=all().get(id);if(o)isDemo()?openSheet('vehicle'):openSheet(o.kind,o)}
+  else if(a==='editv'){const o=all().get(id);if(o&&!isDemo())openSheet('vehicle',o);else openSheet('vehicle')}
+  else if(a==='del'){
+    if(!sheet.arm){sheet.arm=true;const n=sheet.kind==='vehicle'?of(sheet.id,['fuel','expense','service','reminder']).length:0;b.textContent=n?L.tapDelN(n):L.tapDel;b.classList.add('red');return}
+    if(sheet.kind==='vehicle')of(sheet.id,['fuel','expense','service','reminder']).forEach(x=>del(x.id));
+    del(sheet.id);closeSheet();
+  }
+  else if(a==='done'){const r=all().get(id);if(!r||isDemo())return;const s=stats(curV()),n={...r};
+    if(num(r.repeatMonths)||num(r.repeatKm)){if(num(r.repeatMonths))n.dueDate=addMonths(today(),num(r.repeatMonths));if(num(r.repeatKm))n.dueOdo=s.last+num(r.repeatKm)}else n.done=true;
+    put(n)}
+  else if(a==='hf'){hFilter=b.dataset.k;render()}
+  else if(a==='copy'){const t=$('io').value;try{navigator.clipboard.writeText(t).then(()=>b.textContent=L.copied,()=>{$('io').select();b.textContent=L.selectCopy})}catch(x){$('io').select();b.textContent=L.selectCopy}}
+  else if(a==='export'){
+    const data=JSON.stringify([...items.values()].map(clean),null,1),name='garage-log-'+today()+'.json';
+    const file=new File([data],name,{type:'application/json'});
+    const done=()=>b.textContent=L.exported;
+    if(navigator.canShare?.({files:[file]}))navigator.share({files:[file],title:name}).then(done,()=>{});
+    else{const u=URL.createObjectURL(file),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done()}
+  }
+  else if(a==='import'){
+    let arr;try{arr=JSON.parse($('io').value)}catch(x){b.textContent=L.invalid;return}
+    if(!Array.isArray(arr)){b.textContent=L.invalid;return}
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent=L.tapImport(arr.length);return}
+    arr.filter(o=>o&&typeof o==='object'&&o.id&&o.kind).forEach(o=>put(o));b.textContent=L.imported;b.dataset.arm='';
+  }
+});
+document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();save()}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='hq'){hQuery=e.target.value;renderHistory(curV())}
+  else if(e.target.closest('#form')){fuelCalc(e);
+    if(e.target.id==='f_odo'&&$('odoHint')){const L=T(),s=stats(curV()),n=num(e.target.value),low=n&&n<s.last&&sheet.isNew;$('odoHint').className='hint'+(low?' warn':'');$('odoHint').textContent=L.lastOdo(nf(s.last),S().dist)+(low?L.lower:'')}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='ifile'&&t.files[0]){t.files[0].text().then(txt=>{$('io').value=txt;const b=document.querySelector('[data-act=import]');b.dataset.arm='1';b.click()})}
+  if(t.id==='vsel'&&!isDemo())put({...S(),id:'settings',kind:'settings',vid:t.value});
+  if(t.id==='s_lang'){setLang(t.value);render()}
+  if(['s_cur','s_dist','s_vol'].includes(t.id)){const st=S();st[t.id.slice(2)]=t.value;put({...st,id:'settings',kind:'settings'})}
+});
+$('veil').addEventListener('click',e=>{if(e.target.id==='veil')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
+function route(){const h=location.hash.slice(1);view=['home','history','reminders','garage'].includes(h)?h:'home';$('view').innerHTML='';render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function start(){
+  setLang(items.get('settings')?.lang||lang,false);
+  route();
+}
+start();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+
+</body>
+</html>
