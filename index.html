@@ -7,29 +7,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Garage log">
-<meta name="theme-color" content="#d5dbe0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Garage log</title>
-<meta name="claude:search" content="A car fuel and expense tracker app in German and English, similar to vehicle logbook apps. You log refuels with fuel grade, price and litres, services, expenses and reminders, and see reports: consumption and fuel price charts, monthly costs, station comparison and donut charts. Black and red instrument-cluster look with a bottom tab bar.">
+<meta name="claude:search" content="A car fuel and expense tracker app in German and English, similar to vehicle logbook apps. You log refuels with fuel grade, price and litres, services, expenses and reminders, and see reports: consumption and fuel price charts, monthly costs, station comparison and donut charts. Minimal white (or dark) look with thin dividers, one red accent and a bottom tab bar.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#566170,#9aa4ad);--line:light-dark(#c2c9d0,#30363c);--red:#e8251a;--cl:#0b0d0f;--srv:#e8251a;--exp:light-dark(#8a96a3,#6d7883);--fuel:light-dark(#0b0d0f,#eef1f3)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E1013);--panel:light-dark(#FFFFFF,#0E1013);--surf:light-dark(#F4F5F7,#1A1D21);--ink:light-dark(#111418,#ECEEF1);--mute:light-dark(#5B636E,#9AA3AE);--line:light-dark(#E6E8EB,#262A30);--red:#D42A15;--redtx:light-dark(#D42A15,#FF6B57);--srv:#D42A15;--exp:light-dark(#C9CDD3,#3A3F46);--fuel:light-dark(#111418,#ECEEF1)}
 :root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
 h2{font-size:22px;margin:0 0 12px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 main{max-width:1240px;margin:0 auto;padding:12px 16px calc(110px + env(safe-area-inset-bottom))}
-.card{background:var(--panel);border-radius:14px;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 .mute{color:var(--mute)}
 .small{font-size:13px}
 .scroll{overflow-x:auto}
@@ -41,9 +41,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 <style>
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
-.top h1{font-size:clamp(28px,6vw,44px);flex:1 1 auto}
-.vsel{appearance:none;border:0;background:var(--panel);border-radius:999px;padding:10px 36px 10px 14px;min-height:44px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
-.hbtn{width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
+.top h1{font-size:clamp(28px,6vw,36px);flex:1 1 auto}
+.vsel{appearance:none;border:0;background-color:var(--surf);border-radius:999px;padding:10px 36px 10px 14px;min-height:44px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+.hbtn{width:44px;height:44px;border-radius:50%;background:var(--surf);display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
 .hbtn b[hidden]{display:none}
 .hbtn b{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .chart{position:relative;margin-top:4px;touch-action:pan-y}
@@ -55,16 +55,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}
 @media(min-width:900px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.kc{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column}
-.kh{display:flex;align-items:center;gap:10px;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:16px;line-height:1.15;margin-bottom:12px}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.kh{display:flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.15;margin-bottom:12px}
 .kh>b{font:inherit;min-width:0;overflow-wrap:anywhere;hyphens:auto}
-.card .chip:not([aria-pressed=true]){background:var(--bg)}
+.card .chip:not([aria-pressed=true]){background:var(--surf)}
 .ksub b{white-space:nowrap}
 .kh .ic{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg)}
 .kh .ic svg{width:20px;height:20px}
 .kh span.n{margin-left:auto;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:var(--mute)}
 .kl{font-size:13px;color:var(--mute)}
-.kv{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(24px,6.4vw,32px);line-height:1.1;margin-top:2px}
+.kv{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(24px,6.4vw,32px);line-height:1.1;margin-top:2px}
 .kv small{font-size:14px;color:var(--mute);margin-left:4px}
 .ksub{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:auto;padding-top:8px;font-size:13px;color:var(--mute)}
 .kc .kv+.ksub{margin-top:12px}
@@ -73,7 +73,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .lo{color:var(--s6)}.hi{color:var(--s8)}
 .k2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 10px}
 .k2>div:nth-child(2n){text-align:end}
-.k2 b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(20px,5.4vw,26px);line-height:1.15;color:var(--ink)}
+.k2 b{display:block;font-family:Inter,system-ui,sans-serif;font-size:clamp(20px,5.4vw,26px);line-height:1.15;color:var(--ink)}
 .k2 b small{font-size:13px;color:var(--mute);margin-left:3px;font-family:Inter,sans-serif}
 .kc2 .k2 b{font-size:16px;font-family:Inter,sans-serif;font-weight:600}
 .range{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--s6) 35%,var(--bg)),var(--bg),color-mix(in srgb,var(--s8) 35%,var(--bg)));margin:20px 11px 12px}
@@ -82,7 +82,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ravg{text-align:center;font-size:13px;color:var(--mute);margin-top:6px}
 .ravg::before{content:"";display:inline-block;width:3px;height:12px;background:var(--ink);border-radius:2px;margin-right:7px;vertical-align:-1px}
 .share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:14px;color:var(--mute)}
-.share .bar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}.share .bar i{display:block;height:100%;background:var(--red);border-radius:5px}
+.share .bar{height:10px;border-radius:5px;background:var(--surf);overflow:hidden}.share .bar i{display:block;height:100%;background:var(--red);border-radius:5px}
 .st{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .st:last-of-type{border:0}
 .st b{font-size:17px}.st .r{text-align:end;white-space:nowrap}
@@ -108,7 +108,7 @@ details.tbl th{color:var(--mute);font-size:13px}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--exp);display:inline-block}
 .status.cloud i{background:#2fae5b}
-.demo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cl);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.demo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surf);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .demo p{margin:0;flex:1 1 220px;font-size:15px}
 .btn{border:0;border-radius:999px;min-height:44px;padding:10px 18px;font-weight:600;background:var(--ink);color:var(--bg)}
 .btn.red{background:var(--red);color:#fff}
@@ -127,20 +127,20 @@ details.tbl th{color:var(--mute);font-size:13px}
 <style>
 .hero{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:820px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
-.cluster{background:var(--cl);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.cluster{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .cluster:has(.spark i){min-height:300px}
-.cluster .lab{font-size:13px;color:#a9b3bc}
-.big{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(72px,18vw,120px);line-height:.9;letter-spacing:-.02em}
-.big small{font-size:20px;font-weight:600;color:#a9b3bc;letter-spacing:0;margin-left:6px}
+.cluster .lab{font-size:13px;color:var(--mute)}
+.big{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(60px,16vw,96px);line-height:.95;letter-spacing:-.04em}
+.big small{font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:6px}
 .spark{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:auto}
-.spark i{flex:1;background:#3a434b;border-radius:3px 3px 0 0;min-height:4px}
-.spark i.best{background:#fff}.spark i.worst{background:var(--red)}
+.spark i{flex:1;background:var(--line);border-radius:3px 3px 0 0;min-height:4px}
+.spark i.best{background:var(--ink)}.spark i.worst{background:var(--red)}
 .strips{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.strip{background:var(--panel);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.strip{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .strip.wide{grid-column:1/-1}
-.strip b{font-family:"Inter Tight",sans-serif;font-size:clamp(24px,5vw,32px);line-height:1.1}
+.strip b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;font-size:clamp(22px,5vw,28px);line-height:1.15}
 .strip span{font-size:13px;color:var(--mute)}
-.strip .up{color:var(--red)}
+.strip .up{color:var(--redtx)}
 .strip.alert{box-shadow:inset 4px 0 0 var(--red)}
 </style>
 
@@ -158,7 +158,7 @@ details.tbl th{color:var(--mute);font-size:13px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .cats{display:flex;flex-direction:column;gap:10px}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
-.cat .bar{grid-column:1/-1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.cat .bar{grid-column:1/-1;height:8px;background:var(--surf);border-radius:4px;overflow:hidden}
 .cat .bar i{display:block;height:100%;border-radius:4px}
 </style>
 
@@ -166,8 +166,8 @@ details.tbl th{color:var(--mute);font-size:13px}
 .list{display:flex;flex-direction:column}
 .row{display:flex;gap:12px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;width:100%;min-height:56px}
 .row:last-child{border-bottom:0}
-.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--bg)}
-.ic.fuel{background:var(--ink);color:var(--bg)}.ic.service{background:var(--red);color:#fff}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--surf)}
+.ic.fuel{background:var(--ink);color:var(--bg)}.ic.service{background:var(--surf);color:var(--ink)}
 .row .t{flex:1;display:flex;flex-direction:column}
 .row .t b{font-weight:600}
 .row .t span{font-size:13px;color:var(--mute)}
@@ -175,10 +175,10 @@ details.tbl th{color:var(--mute);font-size:13px}
 .row .amt span{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:16px 4px 4px;font-weight:600}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--panel);font-weight:500}
+.chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--surf);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.search{width:100%;border:0;border-radius:12px;padding:12px 14px;font-size:16px;background:var(--panel);margin-bottom:10px;min-height:44px}
-.pill{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bg);white-space:nowrap}
+.search{width:100%;border:0;border-radius:12px;padding:12px 14px;font-size:16px;background:var(--surf);margin-bottom:10px;min-height:44px}
+.pill{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--surf);white-space:nowrap}
 .pill.due{background:var(--red);color:#fff}.pill.soon{background:var(--ink);color:var(--bg)}
 .empty{padding:28px 8px;text-align:center;color:var(--mute)}
 .sect{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
@@ -186,11 +186,11 @@ details.tbl th{color:var(--mute);font-size:13px}
 </style>
 
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .nav div{display:flex;width:100%;max-width:560px;justify-content:space-between;align-items:center}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);text-decoration:none;min-width:56px;min-height:44px;justify-content:center;font-weight:500}
 .nav a[aria-current=page]{color:var(--ink)}
-.nav .add{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 6px 18px rgb(232 37 26/.35)}
+.nav .add{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center}
 .nav .add svg{width:28px;height:28px;stroke-width:2.4}
 </style>
 <nav class="nav" aria-label="Main"><div>
@@ -206,10 +206,10 @@ details.tbl th{color:var(--mute);font-size:13px}
 .veil.open{display:flex}
 .sheet{background:var(--panel);width:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
 @media(min-width:700px){.veil{align-items:center}.sheet{max-width:560px;height:auto;max-height:92dvh;border-radius:20px}}
-.fhead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;background:var(--cl);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px}
+.fhead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 12px 12px}
 @media(min-width:700px){.fhead{padding-top:12px}}
-.fhead h3{flex:1;text-align:center;font-size:22px}
-.hb{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;display:grid;place-items:center}
+.fhead h3{flex:1;text-align:center;font-size:17px}
+.hb{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);color:var(--ink);display:grid;place-items:center}
 #shBody{padding:14px 18px calc(18px + env(safe-area-inset-bottom));flex:1}
 .frow{display:flex;gap:14px;align-items:flex-end;padding:8px 0}
 .fic{width:28px;height:46px;display:grid;place-items:center;color:var(--mute);flex:none}
@@ -218,49 +218,49 @@ details.tbl th{color:var(--mute);font-size:13px}
 .fc{flex:1 1 0;display:flex;flex-direction:column;font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden}
 .fc input,.fc select,.fc textarea{border:0;border-bottom:1.5px solid var(--line);background:transparent;border-radius:0;padding:8px 0;font-size:18px;color:var(--ink);min-height:44px;width:100%;appearance:none;-webkit-appearance:none}
 .fc select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:20px}
-.fc input:focus,.fc select:focus,.fc textarea:focus{border-bottom-color:var(--red);outline:none}
-.fc input::placeholder{color:var(--line)}
+.fc input:focus,.fc select:focus,.fc textarea:focus{border-bottom-color:var(--ink);outline:none}
+.fc input::placeholder{color:var(--exp)}
 .fhint{text-align:end;font-size:13px;color:var(--mute);margin:0 0 4px 42px}
-.fhint.warn{color:var(--red)}
+.fhint.warn{color:var(--redtx)}
 .ftog{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;min-height:46px}
 .sw{appearance:none;-webkit-appearance:none;width:56px;height:34px;border-radius:17px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
-.sw::before{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
-.sw:checked{background:var(--red)}.sw:checked::before{transform:translateX(22px)}
-.locb{width:44px;height:44px;border:0;background:none;color:var(--red);align-self:flex-end;flex:none;display:grid;place-items:center;border-radius:50%}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.25);transition:transform .15s}
+.sw:checked{background:var(--ink)}.sw:checked::before{transform:translateX(22px)}
+.locb{width:44px;height:44px;border:0;background:none;color:var(--redtx);align-self:flex-end;flex:none;display:grid;place-items:center;border-radius:50%}
 .locb svg{width:26px;height:26px}
 .near{margin:6px 0 2px 42px}
 .near p{font-size:13px;color:var(--mute);margin:0 0 6px}
-.near p.warn{color:var(--red)}
+.near p.warn{color:var(--redtx)}
 .near .schips{margin:0 0 6px}
 .chip small{color:var(--mute);margin-left:6px;font-size:13px}
 .chip[aria-pressed=true] small{color:inherit;opacity:.75}
 .schips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px 42px}
 .schips .chip{min-height:36px;padding:6px 12px;font-size:14px}
-.schips .chip:not([aria-pressed=true]){background:var(--bg)}
-.flink{border:0;background:none;color:var(--red);font-weight:700;font-size:16px;padding:10px 0;min-height:44px;margin-left:42px}
-.fsec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0 42px;color:var(--red);font-weight:700;font-size:14px;letter-spacing:.03em}
-.fsec button{border:0;background:none;color:var(--red);width:44px;height:44px;font-size:28px;line-height:1}
+.schips .chip:not([aria-pressed=true]){background:var(--surf)}
+.flink{border:0;background:none;color:var(--redtx);font-weight:700;font-size:16px;padding:10px 0;min-height:44px;margin-left:42px}
+.fsec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0 42px;color:var(--redtx);font-weight:700;font-size:14px;letter-spacing:.03em}
+.fsec button{border:0;background:none;color:var(--redtx);width:44px;height:44px;font-size:28px;line-height:1}
 .ffoot{display:flex;gap:10px;margin-top:22px}.ffoot .btn{flex:1}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .sh h3{font-size:24px}
-.x{border:0;background:var(--bg);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.x{border:0;background:var(--surf);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1}
+.seg{display:flex;background:var(--surf);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
 .seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;min-height:40px;font-weight:600;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 2px rgb(0 0 0/.12)}
 .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
 .f.w{grid-column:1/-1}
-.f input,.f select,.f textarea{font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+.f input,.f select,.f textarea{font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid transparent;border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none}
 .f.chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:46px}
-.f.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.f.chk input{width:22px;height:22px;min-height:0;accent-color:var(--redtx)}
 .hint{grid-column:1/-1;font-size:13px;color:var(--mute);margin:-4px 0 0}
-.hint.warn{color:var(--red)}
+.hint.warn{color:var(--redtx)}
 .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .acts .btn{flex:1}
 .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media(max-width:480px){.set{grid-template-columns:minmax(0,1fr)}}
-textarea.io{width:100%;min-height:120px;border:0;border-radius:10px;background:var(--bg);padding:10px;font:13px/1.4 ui-monospace,monospace}
+textarea.io{width:100%;min-height:120px;border:0;border-radius:10px;background:var(--surf);padding:10px;font:13px/1.4 ui-monospace,monospace}
 .vcard{display:flex;gap:12px;align-items:center}
 .vcard .t{flex:1}
 </style>
@@ -292,7 +292,7 @@ en:{appTitle:'Garage log',home:'Home',geoLocating:'Finding your location…',geo
  fuelCard:'Fuel',latestCons:'Consumption · latest',latestCpd:u=>`Fuel cost per ${u} · latest`,avgPeriod:x=>`Average in period ${x}`,stationsT:'Fuel stations',noStations:'Add a station name to your refuels to compare stations.',cheaper:'cheaper than your average',pricier:'more expensive than your average',
  saveTip:(st,a,b)=>`Always filling up at ${st} would have cost ${a} less for the same amount in this period, about ${b} per year.`,donutGrades:'Fuel grades',donutStations:'Fuel stations by volume',others:'Others',reports:'Reports',pAll:'All',sumDist:'Distance',sumCost:'Total cost',sumCons:'Avg consumption',sumVol:u=>`Fuel bought (${u})`,sumPrice:u=>`Avg price per ${u}`,chCons:'Fuel consumption',chPrice:'Fuel prices',chCost:'Costs per month',chDist:'Distance per month',chCpd:u=>`Cost per ${u} by month`,avgL:'Average',showTable:'Show as table',noData:'Not enough data in this period yet.',month:'Month',dateL:'Date',fillups:n=>n===1?'1 fill-up':`${n} fill-ups`,history:'History',reminders:'Reminders',garage:'Garage',addEntry:'Add entry',vehicleL:'Vehicle',close:'Close',entryType:'Entry type',
  sample:'Sample data. Add your own car to start your real log, saved on this device.',addMyCar:'Add my car',local:'Saved on this device. Export a backup now and then.',saveFail:'Could not save. Storage is full or blocked.',
- noVehicle:'No vehicle yet.',addVehicle:'Add vehicle',avgCons:'Average consumption',intervals:n=>n===1?'1 full-tank interval':`${n} full-tank intervals`,needTwo:'Log two full-tank refuels to see consumption.',sparkKey:'Each bar is one fill-up. White is best, red is worst.',
+ noVehicle:'No vehicle yet.',addVehicle:'Add vehicle',avgCons:'Average consumption',intervals:n=>n===1?'1 full-tank interval':`${n} full-tank intervals`,needTwo:'Log two full-tank refuels to see consumption.',sparkKey:'Each bar is one fill-up. The highlighted bar is your best, red your worst.',
  odometer:'Odometer',spentMonth:'Spent this month',noLastMonth:'No spend last month',vsLast:'vs last month',costPer:u=>`Cost per ${u}`,allCostsOver:(d,u)=>`All costs over ${d} ${u}`,lastPrice:'Last fuel price',per:u=>`per ${u}`,noRefuels:'No refuels yet',
  nextRem:'Next reminder',noneSet:'None set',remHint:'Tap to add one, e.g. oil change every 15,000 km',totalOn:n=>`Total spent on ${n}`,entries:n=>n===1?'1 entry':`${n} entries`,
  lastSix:'Last six months',kFuel:'Fuel',kService:'Service',kExpense:'Expenses',whereMoney:'Where the money goes',nothing:'Nothing logged yet',recent:'Recent',seeAll:'See all',firstRefuel:'Tap + to log your first refuel',partial:'partial',
@@ -316,7 +316,7 @@ de:{appTitle:'Garagenbuch',home:'Start',geoLocating:'Standort wird ermittelt…'
  fuelCard:'Kraftstoff',latestCons:'Verbrauch · zuletzt',latestCpd:u=>`Kraftstoffkosten pro ${u} · zuletzt`,avgPeriod:x=>`Durchschnitt im Zeitraum ${x}`,stationsT:'Tankstellen',noStations:'Trage bei Tankfüllungen eine Tankstelle ein, um Tankstellen zu vergleichen.',cheaper:'günstiger als dein Durchschnitt',pricier:'teurer als dein Durchschnitt',
  saveTip:(st,a,b)=>`Immer bei ${st} zu tanken hätte für dieselbe Menge im Zeitraum ${a} weniger gekostet, etwa ${b} pro Jahr.`,donutGrades:'Kraftstoffsorten',donutStations:'Tankstellen nach Menge',others:'Sonstige',reports:'Berichte',pAll:'Alles',sumDist:'Strecke',sumCost:'Gesamtkosten',sumCons:'Ø Verbrauch',sumVol:u=>`Getankt (${u})`,sumPrice:u=>`Ø Preis pro ${u}`,chCons:'Kraftstoffverbrauch',chPrice:'Kraftstoffpreise',chCost:'Kosten pro Monat',chDist:'Strecke pro Monat',chCpd:u=>`Kosten pro ${u} nach Monat`,avgL:'Durchschnitt',showTable:'Als Tabelle anzeigen',noData:'In diesem Zeitraum gibt es noch nicht genug Daten.',month:'Monat',dateL:'Datum',fillups:n=>n===1?'1 Tankfüllung':`${n} Tankfüllungen`,history:'Verlauf',reminders:'Erinnerungen',garage:'Garage',addEntry:'Eintrag hinzufügen',vehicleL:'Fahrzeug',close:'Schließen',entryType:'Eintragsart',
  sample:'Beispieldaten. Füge dein eigenes Auto hinzu, um dein echtes Logbuch zu starten. Es wird auf diesem Gerät gespeichert.',addMyCar:'Mein Auto hinzufügen',local:'Auf diesem Gerät gespeichert. Exportiere ab und zu eine Sicherung.',saveFail:'Speichern fehlgeschlagen. Speicher voll oder blockiert.',
- noVehicle:'Noch kein Fahrzeug.',addVehicle:'Fahrzeug hinzufügen',avgCons:'Durchschnittsverbrauch',intervals:n=>n===1?'1 Intervall von Volltank zu Volltank':`${n} Intervalle von Volltank zu Volltank`,needTwo:'Erfasse zwei Vollbetankungen, um den Verbrauch zu sehen.',sparkKey:'Jeder Balken ist eine Tankfüllung. Weiß ist der beste, Rot der schlechteste Wert.',
+ noVehicle:'Noch kein Fahrzeug.',addVehicle:'Fahrzeug hinzufügen',avgCons:'Durchschnittsverbrauch',intervals:n=>n===1?'1 Intervall von Volltank zu Volltank':`${n} Intervalle von Volltank zu Volltank`,needTwo:'Erfasse zwei Vollbetankungen, um den Verbrauch zu sehen.',sparkKey:'Jeder Balken ist eine Tankfüllung. Hervorgehoben ist dein bester, rot dein schlechtester Wert.',
  odometer:'Kilometerstand',spentMonth:'Diesen Monat ausgegeben',noLastMonth:'Keine Ausgaben im Vormonat',vsLast:'ggü. Vormonat',costPer:u=>`Kosten pro ${u}`,allCostsOver:(d,u)=>`Alle Kosten über ${d} ${u}`,lastPrice:'Letzter Spritpreis',per:u=>`pro ${u}`,noRefuels:'Noch keine Tankvorgänge',
  nextRem:'Nächste Erinnerung',noneSet:'Keine festgelegt',remHint:'Tippen zum Hinzufügen, z. B. Ölwechsel alle 15.000 km',totalOn:n=>`Gesamtausgaben für ${n}`,entries:n=>n===1?'1 Eintrag':`${n} Einträge`,
  lastSix:'Letzte sechs Monate',kFuel:'Kraftstoff',kService:'Wartung',kExpense:'Ausgaben',whereMoney:'Wohin das Geld fließt',nothing:'Noch nichts erfasst',recent:'Zuletzt',seeAll:'Alle anzeigen',firstRefuel:'Tippe auf +, um deine erste Tankfüllung zu erfassen',partial:'Teilbetankung',
@@ -791,7 +791,7 @@ function renderReports(v){
       if(parts.length===1)g+=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${p.color}" stroke-width="30"/>`;
       else{const s0=a0+gap/2,s1=a1-gap/2,large=s1-s0>Math.PI?1:0;g+=`<path d="M${100+R*Math.cos(s0)},${100+R*Math.sin(s0)} A${R},${R} 0 ${large} 1 ${100+R*Math.cos(s1)},${100+R*Math.sin(s1)}" fill="none" stroke="${p.color}" stroke-width="30"/>`}
       a0=a1});
-    return `<div class="card"><h2>${esc(title)}</h2><div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(title)}">${g}<text x="100" y="98" text-anchor="middle" style="font:700 22px 'Inter Tight',sans-serif;fill:var(--ink)">${nf(tot,0)}</text><text x="100" y="120" text-anchor="middle" style="font:13px Inter,sans-serif;fill:var(--mute)">${esc(unit)}</text></svg>
+    return `<div class="card"><h2>${esc(title)}</h2><div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(title)}">${g}<text x="100" y="98" text-anchor="middle" style="font:600 22px Inter,sans-serif;fill:var(--ink)">${nf(tot,0)}</text><text x="100" y="120" text-anchor="middle" style="font:13px Inter,sans-serif;fill:var(--mute)">${esc(unit)}</text></svg>
       <div class="dl">${parts.map(p=>`<div><i style="background:${p.color}"></i><span>${esc(p.name)}<br><span class="kl">${nf(p.val,2)} ${esc(unit)}</span></span><b>${nf(p.val/tot*100,1)} %</b></div>`).join('')}</div></div></div>`};
   const gParts=gList.map(g=>({name:tc(g),color:GCOL[g],val:fuels.reduce((a,e)=>a+(gOf(e)===g?num(e.vol):0)+((e.grade2||gOf(e))===g&&num(e.vol2)?num(e.vol2):0),0)})).filter(p=>p.val>0).sort((a,b)=>b.val-a.val);
   const sTop=stations.slice().sort((a,b)=>b.vol-a.vol),sParts=sTop.slice(0,6).map(x=>({name:x.name,color:stCol(x.name),val:x.vol}));
