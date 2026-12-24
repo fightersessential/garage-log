@@ -1,5 +1,5 @@
 // Offline support: app files are cached; bump VERSION after changing them.
-const VERSION = 'garage-log-v6';
+const VERSION = 'garage-log-v7';
 const APP = ['./', 'index.html', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

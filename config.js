@@ -16,4 +16,11 @@
 // These values are not secret: the Firestore rules in the README make sure
 // that only you, signed in, can read or change your data.
 
-export default null;
+export default {
+  apiKey: "AIzaSyD5o3Vt_lO1JfVBGuae1k_4mEAVr--ONd8",
+  authDomain: "garage-log-58a4f.firebaseapp.com",
+  projectId: "garage-log-58a4f",
+  storageBucket: "garage-log-58a4f.firebasestorage.app",
+  messagingSenderId: "86600829875",
+  appId: "1:86600829875:web:8b857cacac6e73774399c6"
+};
