@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Garage log</title>
+<meta name="claude:search" content="A car fuel and expense tracker app in German and English, similar to vehicle logbook apps. You log refuels with fuel grade, price and litres, services, expenses and reminders, and see reports: consumption and fuel price charts, monthly costs, station comparison and donut charts. Black and red instrument-cluster look with a bottom tab bar.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -225,6 +226,9 @@ details.tbl th{color:var(--mute);font-size:13px}
 .sw{appearance:none;-webkit-appearance:none;width:56px;height:34px;border-radius:17px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
 .sw::before{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
 .sw:checked{background:var(--red)}.sw:checked::before{transform:translateX(22px)}
+.schips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px 42px}
+.schips .chip{min-height:36px;padding:6px 12px;font-size:14px}
+.schips .chip:not([aria-pressed=true]){background:var(--bg)}
 .flink{border:0;background:none;color:var(--red);font-weight:700;font-size:16px;padding:10px 0;min-height:44px;margin-left:42px}
 .fsec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0 42px;color:var(--red);font-weight:700;font-size:14px;letter-spacing:.03em}
 .fsec button{border:0;background:none;color:var(--red);width:44px;height:44px;font-size:28px;line-height:1}
@@ -348,9 +352,9 @@ const icon=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const EXP=['Insurance','Parking','Tolls','Tax','Car wash','Fine','Financing','Accessories','Other'];
 const SRV=['Oil change','Tires','Brakes','Inspection','Battery','Filters','Repair','Bodywork','Other'];
 const FUELS=['Petrol','Diesel','Electric','Hybrid','LPG','CNG'];
-const GRADES=['Super E10','Super E5','Super Plus','Diesel','Premium Diesel','LPG','CNG','Electricity','Other'];
+const GRADES=['Super E5','Super E10','Super Plus','Diesel','Premium Diesel','LPG','CNG','Electricity','Other'];
 const GCOL={'Super E10':'var(--s1)','Super E5':'var(--s2)','Super Plus':'var(--s3)','Diesel':'var(--s4)','Premium Diesel':'var(--s5)','LPG':'var(--s6)','CNG':'var(--s7)','Electricity':'var(--s8)','Other':'var(--exp)'};
-const defGrade=v=>({Diesel:'Diesel',Electric:'Electricity',LPG:'LPG',CNG:'CNG'}[v?.fuel]||'Super E10');
+const defGrade=v=>({Diesel:'Diesel',Electric:'Electricity',LPG:'LPG',CNG:'CNG'}[v?.fuel]||'Super E5');
 
 /* ---------- storage (on this device) ---------- */
 const LS='garagelog.v1';
@@ -836,7 +840,8 @@ function fuelForm(o){
   const row=(ic,inner)=>`<div class="frow"><span class="fic">${icon(ic)}</span><div class="fcells">${inner}</div></div>`;
   const money3=sfx=>row('money',cell(Fx.priceU(vu),numIn('price'+sfx))+cell(Fx.total,numIn('total'+sfx))+cell(Fx.volU(vu),numIn('vol'+sfx)));
   const has2=!!(o.grade2||num(o.vol2)||num(o.total2));
-  const stations=[...new Set([...all().values()].filter(e=>e.kind==='fuel'&&e.station).map(e=>e.station))].slice(0,40);
+  const sc=new Map();[...all().values()].filter(e=>e.kind==='fuel'&&String(e.station||'').trim()).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach((e,i)=>{const k=String(e.station).trim(),c=sc.get(k)||{n:0,last:0};c.n++;c.last=i;sc.set(k,c)});
+  const stations=[...sc].sort((a,b)=>b[1].n-a[1].n||b[1].last-a[1].last).map(([k])=>k).slice(0,40);
   return `
   ${row('vehicle',cell(Fx.vid,`<select id="f_vid">${vehicles().map(x=>`<option value="${esc(x.id)}"${x.id===o.vid?' selected':''}>${esc(x.name+([x.make,x.model].filter(Boolean).length?' ('+[x.make,x.model].filter(Boolean).join(' ')+')':''))}</option>`).join('')}</select>`))}
   ${row('cal',cell(Fx.date,`<input id="f_date" type="date" value="${esc(o.date||'')}">`)+cell(Fx.time,`<input id="f_time" type="time" value="${esc(o.time||'')}">`))}
@@ -852,6 +857,7 @@ function fuelForm(o){
   </div>
   <button type="button" class="flink" data-act="add2" id="add2" ${has2?'hidden':''}>${esc(Fx.addFuel2)}</button>
   ${row('pin',cell(Fx.station,`<input id="f_station" type="text" list="stations" autocomplete="off" value="${esc(o.station||'')}"><datalist id="stations">${stations.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`))}
+  ${stations.length?`<div class="schips">${stations.slice(0,8).map(x=>`<button type="button" class="chip" data-act="pickst" data-s="${esc(x)}" aria-pressed="${x===(o.station||'').trim()}">${esc(x)}</button>`).join('')}</div>`:''}
   ${row('note',cell(Fx.note,`<input id="f_note" type="text" autocomplete="off" value="${esc(o.note||'')}">`))}`;
 }
 let calcOrder={'':[],'2':[]};
@@ -864,6 +870,7 @@ function fuelCalc3(e){
   else if(miss==='price'&&t&&v)set('price',fixed(t/v,3));
   else if(miss==='vol'&&t&&p)set('vol',fixed(t/p,2));
 }
+function markStations(){const v=($('f_station')?.value||'').trim();document.querySelectorAll('[data-act=pickst]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===v))}
 function odoHint(){
   const h=$('odoHint');if(!h||!sheet)return;
   const vid=$('f_vid')?.value||sheet.obj.vid,v=vehicles().find(x=>x.id===vid);if(!v){h.textContent='';return}
@@ -938,6 +945,7 @@ document.addEventListener('click',e=>{
   else if(a==='newrem')openSheet('reminder');
   else if(a==='close')closeSheet();
   else if(a==='savehdr'){if(sheet)save()}
+  else if(a==='pickst'){$('f_station').value=b.dataset.s;markStations()}
   else if(a==='add2'){$('fuel2').hidden=false;b.hidden=true;if(!$('f_grade2').value)$('f_grade2').value=$('f_grade').value;$('f_price2').focus()}
   else if(a==='rm2'){$('fuel2').hidden=true;$('add2').hidden=false;['price2','total2','vol2'].forEach(k=>$('f_'+k).value='');$('f_grade2').value=''}
   else if(a==='kind'){const keep=readForm();openSheet(b.dataset.k);['date','odo','note'].forEach(k=>{if($('f_'+k)&&keep[k])$('f_'+k).value=keep[k]});if($('f_odo'))odoHint()}
@@ -978,7 +986,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();save()}if(e.target.id==='syncform'){e.preventDefault();window.GL.api?.signIn($('s_email').value,$('s_pw').value)}});
 document.addEventListener('input',e=>{
   if(e.target.id==='hq'){hQuery=e.target.value;renderHistory(curV())}
-  else if(e.target.closest('#form')){fuelCalc(e);if(sheet?.kind==='fuel'){fuelCalc3(e);if(e.target.id==='f_odo')odoHint()}
+  else if(e.target.closest('#form')){fuelCalc(e);if(sheet?.kind==='fuel'){fuelCalc3(e);if(e.target.id==='f_odo')odoHint();if(e.target.id==='f_station')markStations()}
     if(e.target.id==='f_odo'&&$('odoHint')&&sheet?.kind!=='fuel'){const L=T(),s=stats(curV()),n=num(e.target.value),low=n&&n<s.last&&sheet.isNew;$('odoHint').className='hint'+(low?' warn':'');$('odoHint').textContent=L.lastOdo(nf(s.last),S().dist)+(low?L.lower:'')}}
 });
 document.addEventListener('change',e=>{
