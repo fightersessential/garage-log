@@ -226,6 +226,14 @@ details.tbl th{color:var(--mute);font-size:13px}
 .sw{appearance:none;-webkit-appearance:none;width:56px;height:34px;border-radius:17px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
 .sw::before{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
 .sw:checked{background:var(--red)}.sw:checked::before{transform:translateX(22px)}
+.locb{width:44px;height:44px;border:0;background:none;color:var(--red);align-self:flex-end;flex:none;display:grid;place-items:center;border-radius:50%}
+.locb svg{width:26px;height:26px}
+.near{margin:6px 0 2px 42px}
+.near p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.near p.warn{color:var(--red)}
+.near .schips{margin:0 0 6px}
+.chip small{color:var(--mute);margin-left:6px;font-size:13px}
+.chip[aria-pressed=true] small{color:inherit;opacity:.75}
 .schips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px 42px}
 .schips .chip{min-height:36px;padding:6px 12px;font-size:14px}
 .schips .chip:not([aria-pressed=true]){background:var(--bg)}
@@ -278,7 +286,8 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'
 
 /* ---------- language ---------- */
 const STR={
-en:{appTitle:'Garage log',home:'Home',entriesRange:(n,a,b)=>`${n} entries (${a} – ${b})`,kCost:'Costs',kVol:'Volume',kPrice:'Avg price',kEff:'Efficiency',tot:'Total',perDay:'Per day',perU:u=>`Per ${u}`,perFill:'Per fill-up',lowest:'Lowest',highest:'Highest',overall:'Overall average',
+en:{appTitle:'Garage log',home:'Home',geoLocating:'Finding your location…',geoSearching:'Looking for stations nearby…',geoDenied:'Location access is off. Allow it in iPhone Settings → Privacy & Security → Location Services → Safari Websites.',geoUnavail:'Location is not available here.',geoNone:'No fuel stations found nearby.',geoError:'Could not load nearby stations. Check your internet connection.',geoTkError:'Tankerkönig did not accept the API key. Check it under Garage.',nearT:'Nearby',hereBefore:'you filled up here before',locate:'Find stations near me',
+ nearbyT:'Nearby stations',useLoc:'Suggest stations from my location',tkKey:'Tankerkönig API key (optional, for live prices)',tkHelp:'Get a free key at',tkNoKey:'Without a key, station names come from OpenStreetMap.',locPrivacy:'Your location is only used while you add a refuel. It is sent to Tankerkönig or OpenStreetMap to find stations, and saved with the refuel so the app can recognise the station next time.',entriesRange:(n,a,b)=>`${n} entries (${a} – ${b})`,kCost:'Costs',kVol:'Volume',kPrice:'Avg price',kEff:'Efficiency',tot:'Total',perDay:'Per day',perU:u=>`Per ${u}`,perFill:'Per fill-up',lowest:'Lowest',highest:'Highest',overall:'Overall average',
  routine:'Refuelling routine',between:'Between fill-ups',freq:'Frequency',everyD:d=>`every ${d} days`,rangeEst:'Estimated range',forecast:'Monthly forecast',fullShare:(a,b,p)=>`${a} of ${b} fill-ups were full tanks (${p} %). Consumption is measured from one full tank to the next.`,
  fuelCard:'Fuel',latestCons:'Consumption · latest',latestCpd:u=>`Fuel cost per ${u} · latest`,avgPeriod:x=>`Average in period ${x}`,stationsT:'Fuel stations',noStations:'Add a station name to your refuels to compare stations.',cheaper:'cheaper than your average',pricier:'more expensive than your average',
  saveTip:(st,a,b)=>`Always filling up at ${st} would have cost ${a} less for the same amount in this period, about ${b} per year.`,donutGrades:'Fuel grades',donutStations:'Fuel stations by volume',others:'Others',reports:'Reports',pAll:'All',sumDist:'Distance',sumCost:'Total cost',sumCons:'Avg consumption',sumVol:u=>`Fuel bought (${u})`,sumPrice:u=>`Avg price per ${u}`,chCons:'Fuel consumption',chPrice:'Fuel prices',chCost:'Costs per month',chDist:'Distance per month',chCpd:u=>`Cost per ${u} by month`,avgL:'Average',showTable:'Show as table',noData:'Not enough data in this period yet.',month:'Month',dateL:'Date',fillups:n=>n===1?'1 fill-up':`${n} fill-ups`,history:'History',reminders:'Reminders',garage:'Garage',addEntry:'Add entry',vehicleL:'Vehicle',close:'Close',entryType:'Entry type',
@@ -301,7 +310,8 @@ en:{appTitle:'Garage log',home:'Home',entriesRange:(n,a,b)=>`${n} entries (${a} 
  myCar:'My car',reminderDef:'Reminder',
  cat:{Insurance:'Insurance',Parking:'Parking',Tolls:'Tolls',Tax:'Tax','Car wash':'Car wash',Fine:'Fine',Financing:'Financing',Accessories:'Accessories',Other:'Other','Oil change':'Oil change',Tires:'Tires',Brakes:'Brakes',Inspection:'Inspection',Battery:'Battery',Filters:'Filters',Repair:'Repair',Bodywork:'Bodywork',Petrol:'Petrol','Super E10':'Super E10','Super E5':'Super E5','Super Plus':'Super Plus','Premium Diesel':'Premium Diesel',Electricity:'Electricity',Diesel:'Diesel',Electric:'Electric',Hybrid:'Hybrid',LPG:'LPG',CNG:'CNG'},
  demo:{car:'My hatchback',hw:'Highway station',corner:'Corner station',oil:'Oil change',ins:'Insurance renewal'}},
-de:{appTitle:'Garagenbuch',home:'Start',entriesRange:(n,a,b)=>`${n} Einträge (${a} – ${b})`,kCost:'Kosten',kVol:'Volumen',kPrice:'Ø Preis',kEff:'Effizienz',tot:'Gesamt',perDay:'Pro Tag',perU:u=>`Pro ${u}`,perFill:'Pro Tankfüllung',lowest:'Niedrigster',highest:'Höchster',overall:'Gesamtdurchschnitt',
+de:{appTitle:'Garagenbuch',home:'Start',geoLocating:'Standort wird ermittelt…',geoSearching:'Suche Tankstellen in der Nähe…',geoDenied:'Standortzugriff ist aus. Erlaube ihn unter Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites.',geoUnavail:'Standort ist hier nicht verfügbar.',geoNone:'Keine Tankstellen in der Nähe gefunden.',geoError:'Tankstellen in der Nähe konnten nicht geladen werden. Prüfe deine Internetverbindung.',geoTkError:'Tankerkönig hat den API-Key nicht akzeptiert. Prüfe ihn unter Garage.',nearT:'In der Nähe',hereBefore:'hier schon getankt',locate:'Tankstellen in meiner Nähe suchen',
+ nearbyT:'Tankstellen in der Nähe',useLoc:'Tankstellen per Standort vorschlagen',tkKey:'Tankerkönig-API-Key (optional, für aktuelle Preise)',tkHelp:'Kostenlosen Key gibt es unter',tkNoKey:'Ohne Key kommen die Tankstellennamen von OpenStreetMap.',locPrivacy:'Dein Standort wird nur beim Erfassen einer Tankfüllung genutzt. Er wird an Tankerkönig oder OpenStreetMap gesendet, um Tankstellen zu finden, und mit der Tankfüllung gespeichert, damit die App die Tankstelle beim nächsten Mal erkennt.',entriesRange:(n,a,b)=>`${n} Einträge (${a} – ${b})`,kCost:'Kosten',kVol:'Volumen',kPrice:'Ø Preis',kEff:'Effizienz',tot:'Gesamt',perDay:'Pro Tag',perU:u=>`Pro ${u}`,perFill:'Pro Tankfüllung',lowest:'Niedrigster',highest:'Höchster',overall:'Gesamtdurchschnitt',
  routine:'Tankroutine',between:'Zwischen Tankfüllungen',freq:'Häufigkeit',everyD:d=>`alle ${d} Tage`,rangeEst:'Geschätzte Reichweite',forecast:'Monatsprognose',fullShare:(a,b,p)=>`${a} von ${b} Tankfüllungen mit vollem Tank (${p} %). Der Verbrauch wird von einer Volltankung bis zur nächsten gemessen.`,
  fuelCard:'Kraftstoff',latestCons:'Verbrauch · zuletzt',latestCpd:u=>`Kraftstoffkosten pro ${u} · zuletzt`,avgPeriod:x=>`Durchschnitt im Zeitraum ${x}`,stationsT:'Tankstellen',noStations:'Trage bei Tankfüllungen eine Tankstelle ein, um Tankstellen zu vergleichen.',cheaper:'günstiger als dein Durchschnitt',pricier:'teurer als dein Durchschnitt',
  saveTip:(st,a,b)=>`Immer bei ${st} zu tanken hätte für dieselbe Menge im Zeitraum ${a} weniger gekostet, etwa ${b} pro Jahr.`,donutGrades:'Kraftstoffsorten',donutStations:'Tankstellen nach Menge',others:'Sonstige',reports:'Berichte',pAll:'Alles',sumDist:'Strecke',sumCost:'Gesamtkosten',sumCons:'Ø Verbrauch',sumVol:u=>`Getankt (${u})`,sumPrice:u=>`Ø Preis pro ${u}`,chCons:'Kraftstoffverbrauch',chPrice:'Kraftstoffpreise',chCost:'Kosten pro Monat',chDist:'Strecke pro Monat',chCpd:u=>`Kosten pro ${u} nach Monat`,avgL:'Durchschnitt',showTable:'Als Tabelle anzeigen',noData:'In diesem Zeitraum gibt es noch nicht genug Daten.',month:'Monat',dateL:'Datum',fillups:n=>n===1?'1 Tankfüllung':`${n} Tankfüllungen`,history:'Verlauf',reminders:'Erinnerungen',garage:'Garage',addEntry:'Eintrag hinzufügen',vehicleL:'Fahrzeug',close:'Schließen',entryType:'Eintragsart',
@@ -346,7 +356,8 @@ const IC={
  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9h.01M17.5 15h.01"/>',
  drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
- note:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>'
+ note:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>',
+ target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'
 };
 const icon=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const EXP=['Insurance','Parking','Tolls','Tax','Car wash','Fine','Financing','Accessories','Other'];
@@ -577,6 +588,13 @@ function renderGarage(){
   <div class="acts"><button class="btn red" data-act="start">${esc(L.addVehicle)}</button></div>
   <div class="sect"><h2>${esc(L.syncT)}</h2></div>
   <div class="card" id="synccard"></div>
+  <div class="sect"><h2>${esc(L.nearbyT)}</h2></div>
+  <div class="card">
+    <label class="ftog" for="s_geo">${esc(L.useLoc)}<input type="checkbox" role="switch" class="sw" id="s_geo"${st.geo!==false?' checked':''}></label>
+    <label class="f w" style="margin-top:12px">${esc(L.tkKey)}<input id="s_tk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.tkKey||'')}"></label>
+    <p class="mute small" style="margin:8px 0 0">${esc(L.tkHelp)} <a href="https://creativecommons.tankerkoenig.de/" target="_blank" rel="noopener">creativecommons.tankerkoenig.de</a>. ${esc(L.tkNoKey)}</p>
+    <p class="mute small" style="margin:8px 0 0">${esc(L.locPrivacy)}</p>
+  </div>
   <div class="sect"><h2>${esc(L.units)}</h2></div>
   <div class="card set">
     <label class="f">${esc(L.language)}<select id="s_lang">${opt(['de','en'],lang,x=>x==='de'?'Deutsch':'English')}</select></label>
@@ -856,7 +874,8 @@ function fuelForm(o){
     ${money3('2')}
   </div>
   <button type="button" class="flink" data-act="add2" id="add2" ${has2?'hidden':''}>${esc(Fx.addFuel2)}</button>
-  ${row('pin',cell(Fx.station,`<input id="f_station" type="text" list="stations" autocomplete="off" value="${esc(o.station||'')}"><datalist id="stations">${stations.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`))}
+  ${row('pin',cell(Fx.station,`<input id="f_station" type="text" list="stations" autocomplete="off" value="${esc(o.station||'')}"><datalist id="stations">${stations.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`)+`<button type="button" class="locb" data-act="locate" aria-label="${esc(L.locate)}" title="${esc(L.locate)}">${icon('target')}</button>`)}
+  <div class="near" id="nearbox"></div>
   ${stations.length?`<div class="schips">${stations.slice(0,8).map(x=>`<button type="button" class="chip" data-act="pickst" data-s="${esc(x)}" aria-pressed="${x===(o.station||'').trim()}">${esc(x)}</button>`).join('')}</div>`:''}
   ${row('note',cell(Fx.note,`<input id="f_note" type="text" autocomplete="off" value="${esc(o.note||'')}">`))}`;
 }
@@ -880,6 +899,64 @@ function odoHint(){
   h.className='fhint'+(low?' warn':'');
   h.textContent=L.lastOdo(nf(last),u)+(low?L.lower:n>last&&last?' · '+L.f.sinceLast(nf(n-last),u):'');
 }
+/* ---------- nearby stations ---------- */
+let geo={pos:null,list:[],status:'',sid:null};
+const hav=(a,b,c,d)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*6371e3*Math.asin(Math.sqrt(h))};
+const tcase=x=>String(x||'').toLowerCase().replace(/(^|[\s\-./])(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bStr\b\.?/g,'Str.');
+const GKEY={'Super E5':'e5','Super E10':'e10','Super Plus':'e5','Diesel':'diesel','Premium Diesel':'diesel'};
+const distTxt=d=>S().dist==='mi'?nf(d/1609.34,1)+' mi':d<1000?nf(Math.round(d/10)*10)+' m':nf(d/1000,1)+' km';
+function geoStatus(st){geo.status=st;renderNear()}
+function renderNear(){
+  const box=$('nearbox');if(!box||!sheet||geo.sid!==sheet.id)return;
+  const L=T(),msg={locating:L.geoLocating,searching:L.geoSearching,denied:L.geoDenied,unavail:L.geoUnavail,none:L.geoNone,error:L.geoError,tk:L.geoTkError}[geo.status]||'';
+  const cur=($('f_station')?.value||'').trim(),gk=GKEY[$('f_grade')?.value];
+  box.innerHTML=(geo.list.length?`<p>${esc(L.nearT)}</p><div class="schips">${geo.list.map((x,i)=>{const p=x.prices&&gk&&typeof x.prices[gk]==='number'?money(x.prices[gk],3):'';
+    return `<button type="button" class="chip" data-act="picknear" data-i="${i}" aria-pressed="${x.name===cur}" title="${esc(x.src==='mem'?L.hereBefore:'')}">${esc(x.name)}<small>${esc([distTxt(x.d),p].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>`:'')
+    +(msg?`<p class="${['denied','error','tk'].includes(geo.status)?'warn':''}">${esc(msg)}</p>`:'');
+}
+function applyNear(x,auto){
+  if(!x||!sheet)return;
+  if(auto&&(sheet.stationTouched||($('f_station').value||'').trim()))return;
+  $('f_station').value=x.name;sheet.nearPick=x;
+  const gk=GKEY[$('f_grade').value],pr=$('f_price');
+  if(x.prices&&gk&&typeof x.prices[gk]==='number'&&(!pr.value||sheet.autoPrice)){pr.value=fixed(x.prices[gk],3);sheet.autoPrice=true;fuelCalc3({target:pr})}
+  markStations();renderNear();
+}
+function locate(force){
+  if(!sheet||sheet.kind!=='fuel')return;
+  if(!force&&S().geo===false)return;
+  geo={pos:null,list:[],status:'',sid:sheet.id};
+  if(!navigator.geolocation)return geoStatus('unavail');
+  geoStatus('locating');const sid=sheet.id;
+  try{navigator.geolocation.getCurrentPosition(p=>{if(sheet?.id!==sid)return;geo.pos={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};findNear(sid)},
+    e=>{if(sheet?.id===sid)geoStatus(e&&e.code===1?'denied':'unavail')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}catch(e){geoStatus('unavail')}
+}
+async function findNear(sid){
+  const {lat,lng}=geo.pos,mem=new Map();
+  [...items.values()].filter(e=>e.kind==='fuel'&&e.lat&&String(e.station||'').trim()).forEach(e=>{const k=String(e.station).trim(),d=hav(lat,lng,e.lat,e.lng);if(!mem.has(k)||mem.get(k)>d)mem.set(k,d)});
+  const memNear=[...mem].filter(([,d])=>d<=300).sort((a,b)=>a[1]-b[1]).map(([name,d])=>({name,d,src:'mem'}));
+  geo.list=memNear;geoStatus('searching');
+  if(memNear[0])applyNear(memNear[0],true);
+  let ext=[],st='';
+  try{
+    const key=(S().tkKey||'').trim();
+    if(key){
+      const r=await fetch(`https://creativecommons.tankerkoenig.de/json/list.php?lat=${lat}&lng=${lng}&rad=2&sort=dist&type=all&apikey=${encodeURIComponent(key)}`);
+      const j=await r.json();if(!j.ok){st='tk'}else
+      ext=(j.stations||[]).slice(0,8).map(x=>({name:[x.brand?tcase(x.brand):tcase(x.name),tcase(x.street)].filter(Boolean).join(' '),d:num(x.dist)*1000,src:'tk',prices:{e5:x.e5,e10:x.e10,diesel:x.diesel}}));
+    }else{
+      const q=`[out:json][timeout:10];nwr["amenity"="fuel"](around:1000,${lat},${lng});out center tags 20;`;
+      const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+      const j=await r.json();
+      ext=(j.elements||[]).map(e=>{const c=e.center||e,t=e.tags||{},b=t.brand||t.name||t.operator||'',str=t['addr:street']||'';return {name:[b,str&&!b.includes(str)?str:''].filter(Boolean).join(' '),d:hav(lat,lng,c.lat,c.lon),src:'osm'}}).filter(x=>x.name).sort((a,b)=>a.d-b.d).slice(0,8);
+    }
+  }catch(e){st='error'}
+  if(sheet?.id!==sid)return;
+  const seen=new Set(memNear.map(x=>x.name.toLowerCase()));
+  geo.list=memNear.concat(ext.filter(x=>!seen.has(x.name.toLowerCase())));
+  geoStatus(st||(geo.list.length?'':'none'));
+  if(!memNear[0]&&ext[0]&&ext[0].d<=200)applyNear(ext[0],true);
+}
 function openSheet(kind,o){
   const L=T(),v=curV();
   if(isDemo()&&kind!=='vehicle'){kind='vehicle';o=null}
@@ -898,7 +975,8 @@ function openSheet(kind,o){
   $('shBody').innerHTML=`${note}${seg}<form id="form" novalidate>${body}
     <div class="ffoot">${!isNew?`<button type="button" class="btn ghost" data-act="del">${esc(L.del)}</button>`:''}<button type="submit" class="btn red">${esc(L.save)}</button></div></form>`;
   $('veil').classList.add('open');$('veil').querySelector('.sheet').scrollTop=0;
-  if(kind==='fuel')odoHint();
+  geo={pos:null,list:[],status:'',sid:null};
+  if(kind==='fuel'){odoHint();if(isNew&&!isDemo())locate(false)}
 }
 function readForm(){
   if(!sheet)return {};
@@ -925,6 +1003,7 @@ function save(){
   }else{
     if(k==='fuel'){
       if(!o.total&&o.vol&&o.price)o.total=+(o.vol*o.price).toFixed(2);
+      if(sheet.isNew&&geo.pos&&geo.sid===sheet.id){o.lat=geo.pos.lat;o.lng=geo.pos.lng}
       if($('fuel2')?.hidden||!(o.vol2||o.total2)){o.grade2='';o.price2=0;o.total2=0;o.vol2=0}
       else if(!o.total2&&o.vol2&&o.price2)o.total2=+(o.vol2*o.price2).toFixed(2);
     }
@@ -945,7 +1024,9 @@ document.addEventListener('click',e=>{
   else if(a==='newrem')openSheet('reminder');
   else if(a==='close')closeSheet();
   else if(a==='savehdr'){if(sheet)save()}
-  else if(a==='pickst'){$('f_station').value=b.dataset.s;markStations()}
+  else if(a==='pickst'){$('f_station').value=b.dataset.s;sheet.stationTouched=true;markStations();renderNear()}
+  else if(a==='picknear'){applyNear(geo.list[+b.dataset.i],false)}
+  else if(a==='locate'){locate(true)}
   else if(a==='add2'){$('fuel2').hidden=false;b.hidden=true;if(!$('f_grade2').value)$('f_grade2').value=$('f_grade').value;$('f_price2').focus()}
   else if(a==='rm2'){$('fuel2').hidden=true;$('add2').hidden=false;['price2','total2','vol2'].forEach(k=>$('f_'+k).value='');$('f_grade2').value=''}
   else if(a==='kind'){const keep=readForm();openSheet(b.dataset.k);['date','odo','note'].forEach(k=>{if($('f_'+k)&&keep[k])$('f_'+k).value=keep[k]});if($('f_odo'))odoHint()}
@@ -986,13 +1067,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='form'){e.preventDefault();save()}if(e.target.id==='syncform'){e.preventDefault();window.GL.api?.signIn($('s_email').value,$('s_pw').value)}});
 document.addEventListener('input',e=>{
   if(e.target.id==='hq'){hQuery=e.target.value;renderHistory(curV())}
-  else if(e.target.closest('#form')){fuelCalc(e);if(sheet?.kind==='fuel'){fuelCalc3(e);if(e.target.id==='f_odo')odoHint();if(e.target.id==='f_station')markStations()}
+  else if(e.target.closest('#form')){fuelCalc(e);if(sheet?.kind==='fuel'){fuelCalc3(e);if(e.target.id==='f_odo')odoHint();if(e.target.id==='f_station'){sheet.stationTouched=true;markStations();renderNear()}if(e.target.id==='f_price')sheet.autoPrice=false}
     if(e.target.id==='f_odo'&&$('odoHint')&&sheet?.kind!=='fuel'){const L=T(),s=stats(curV()),n=num(e.target.value),low=n&&n<s.last&&sheet.isNew;$('odoHint').className='hint'+(low?' warn':'');$('odoHint').textContent=L.lastOdo(nf(s.last),S().dist)+(low?L.lower:'')}}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='ifile'&&t.files[0]){t.files[0].text().then(txt=>{$('io').value=txt;const b=document.querySelector('[data-act=import]');b.dataset.arm='1';b.click()})}
   if(t.id==='f_vid')odoHint();
+  if(t.id==='f_grade'&&sheet?.kind==='fuel'){if(sheet.autoPrice&&sheet.nearPick)applyNear(sheet.nearPick,false);else renderNear()}
+  if(t.id==='s_geo')put({...S(),id:'settings',kind:'settings',geo:t.checked});
+  if(t.id==='s_tk')put({...S(),id:'settings',kind:'settings',tkKey:t.value.trim()});
   if(t.id==='vsel'&&!isDemo())put({...S(),id:'settings',kind:'settings',vid:t.value});
   if(t.id==='s_lang'){setLang(t.value);render()}
   if(['s_cur','s_dist','s_vol'].includes(t.id)){const st=S();st[t.id.slice(2)]=t.value;put({...st,id:'settings',kind:'settings'})}

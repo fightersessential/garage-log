@@ -1,5 +1,5 @@
 // Offline support: app files are cached; bump VERSION after changing them.
-const VERSION = 'garage-log-v5';
+const VERSION = 'garage-log-v6';
 const APP = ['./', 'index.html', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -26,6 +26,8 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(req.mode === 'navigate' ? 'index.html' : req, { ignoreSearch: true })));
     return;
   }
+  // Only fonts and libraries from these CDNs are cached; everything else (station lookups) goes to the network.
+  if (!/(^|\.)gstatic\.com$|^fonts\.googleapis\.com$/.test(url.hostname)) return;
   // Libraries and fonts from CDNs: cache first, then network.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok || r.type === 'opaque') { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }

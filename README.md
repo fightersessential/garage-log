@@ -57,6 +57,16 @@ Commit. These values aren't secret, so it's fine for them to be in a public repo
 
 **7. Sign in:** open the app, go to **Garage → Sync between devices**, tap *Create account* once, then *Sign in* with the same email and password on your other devices. What's already on a phone uploads automatically the first time it signs in.
 
+## Station suggestions from your location (optional)
+
+When you add a refuel, the app asks for your location once, then:
+
+- **Recognises stations you've used.** Each refuel is saved with its location, so next time you're within about 300 m of the same place, the station is filled in for you, under whatever name you gave it.
+- **Suggests nearby stations.** Without a key, names come from OpenStreetMap (free, no account). The nearest station within 200 m is filled in automatically, and the others appear as buttons.
+- **Live prices (Germany, optional):** get a free API key at [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/) and paste it under **Garage → Tankstellen in der Nähe**. Nearby stations then come from Tankerkönig with current E5/E10/diesel prices, and the price per litre is filled in for the fuel grade you pick.
+
+You can turn this off under Garage. If iPhone doesn't ask for permission or says it's off: *Settings → Privacy & Security → Location Services → Safari Websites → While Using*.
+
 ## Your data
 
 - Everything is stored on the phone, inside the installed app, and in your own Firebase database if you set up sync.
@@ -75,4 +85,5 @@ Change the files and upload them. In `sw.js`, raise `VERSION` (e.g. `garage-log-
 2. **Settings → Pages** → Branch `main`, Ordner `/ (root)` → Save.
 3. `https://<dein-name>.github.io/garage-log/` in **Safari** öffnen → **Teilen → Zum Home-Bildschirm**.
 4. **Sync zwischen Geräten:** Firebase-Projekt anlegen (Schritte 1–7 oben: E-Mail-Anmeldung aktivieren, Firestore in `europe-west3` anlegen, Regeln einfügen, Web-App registrieren, Werte in `config.js` eintragen, `<dein-name>.github.io` als autorisierte Domain hinzufügen). Danach in der App unter **Garage → Geräte synchronisieren** einmal *Konto erstellen* und auf allen Geräten *Anmelden*.
-5. Ohne Sync bleiben die Daten auf deinem iPhone. Unter Garage → Sicherung regelmäßig eine Sicherung exportieren (z. B. nach iCloud Drive).
+5. **Tankstellen per Standort:** Die App schlägt Tankstellen in der Nähe vor und erkennt Tankstellen wieder, an denen du schon getankt hast. Mit einem kostenlosen Tankerkönig-API-Key (Garage → Tankstellen in der Nähe) werden auch die aktuellen Preise eingetragen.
+6. Ohne Sync bleiben die Daten auf deinem iPhone. Unter Garage → Sicherung regelmäßig eine Sicherung exportieren (z. B. nach iCloud Drive).
