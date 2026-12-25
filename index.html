@@ -1091,7 +1091,7 @@ function start(){
   route();
 }
 start();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update?.();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update?.()})}).catch(()=>{});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!navigator.serviceWorker.controller)return;reloaded=true;if(!document.querySelector('#veil.open'))location.reload()})});
 }
 </script>
 <script type="module" src="sync.js"></script>
