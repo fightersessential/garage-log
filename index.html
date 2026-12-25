@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 main{max-width:1240px;margin:0 auto;padding:12px 16px calc(110px + env(safe-area-inset-bottom))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0}
 .mute{color:var(--mute)}
 .small{font-size:13px}
 .scroll{overflow-x:auto}
@@ -41,7 +41,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 <style>
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
-.top h1{font-size:clamp(28px,6vw,36px);flex:1 1 auto}
+.top h1{font-size:clamp(26px,6vw,34px);flex:1 1 auto}
 .vsel{appearance:none;border:0;background-color:var(--surf);border-radius:999px;padding:10px 36px 10px 14px;min-height:44px;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
 .hbtn{width:44px;height:44px;border-radius:50%;background:var(--surf);display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
 .hbtn b[hidden]{display:none}
@@ -99,12 +99,65 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
 .rgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.rgrid h2{font-size:20px;margin-bottom:6px}
+.rgrid h2{font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:8px}
 details.tbl summary{font-size:13px;color:var(--mute);cursor:pointer;margin-top:10px;padding:6px 0}
 details.tbl table{width:100%;border-collapse:collapse;font-size:14px}
 details.tbl td,details.tbl th{padding:5px 6px;text-align:end;border-bottom:1px solid var(--line);font-weight:500}
 details.tbl td:first-child,details.tbl th:first-child{text-align:start}
 details.tbl th{color:var(--mute);font-size:13px}
+
+.tsub{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;margin-bottom:2px}
+.tsub:empty{display:none}
+.hx{padding:4px 0 20px;border-bottom:1px solid var(--line)}
+.hx .lab{font-size:13px;color:var(--mute)}
+.hx .big{margin-top:6px}
+.hx .spark{height:56px;margin-top:18px;gap:5px}
+.hx .spark i{border-radius:3px}
+.hx .cap{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute);margin-top:8px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+@media(min-width:820px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid>*{border-bottom:0!important;border-right:1px solid var(--line)!important;padding:16px!important}.dgrid>*:first-child{padding-left:0!important}.dgrid>*:last-child{border-right:0!important}}
+.dgrid>*{display:flex;flex-direction:column;gap:2px;padding:14px 16px 14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;font:inherit;color:inherit;min-width:0}
+.dgrid>*:nth-child(2n){padding:14px 0 14px 16px;border-left:1px solid var(--line)}
+.dgrid>*:nth-last-child(-n+2){border-bottom:0}
+.dgrid span{font-size:13px;color:var(--mute)}
+.dgrid b{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}
+.dgrid small{font-size:12px;color:var(--mute)}
+.dgrid .due span:first-child{color:var(--redtx);font-weight:500}
+.searchbox{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--surf);border-radius:12px;margin-bottom:12px}
+.searchbox input{border:0;background:transparent;font-size:16px;flex:1;outline:none;color:var(--ink);min-width:0}
+.searchbox svg{width:18px;height:18px;color:var(--mute)}
+.seg.period{margin-bottom:12px}
+.kgrid{gap:0!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kgrid .kc{border:0;border-radius:0;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.kgrid .kc:nth-child(2n){padding:14px 0 14px 16px;border-left:1px solid var(--line)}
+.kgrid .kc:nth-last-child(-n+2){border-bottom:0}
+@media(min-width:900px){.kgrid .kc{border-bottom:0;border-left:1px solid var(--line);padding:14px 16px}.kgrid .kc:first-child{border-left:0;padding-left:0}}
+.kgrid .kh{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}
+.kgrid .kh .ic,.kgrid .kl,.card .kh .ic{display:none}
+.kgrid .kv{font-size:22px;font-weight:600}
+.kgrid .ksub{border-top:0;padding-top:4px;margin-top:2px!important}
+.card .kh{font-family:Inter,sans-serif;font-size:15px;font-weight:600;margin-bottom:10px}
+.grp{display:flex;align-items:center;gap:8px;padding:20px 0 4px;font-size:13px;font-weight:600}
+.grp i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.rem{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.rem .rtop{display:flex;align-items:center;gap:12px}
+.rem .t{flex:1;display:flex;flex-direction:column;border:0;background:none;text-align:start;padding:0;font:inherit;color:inherit;min-width:0}
+.rem .t b{font-size:16px;font-weight:600}.rem .t span{font-size:13px;color:var(--mute)}
+.rem .sm{min-height:36px;padding:6px 14px;font-size:14px;font-weight:500}
+.rbar{height:4px;border-radius:2px;background:var(--surf);overflow:hidden}.rbar i{display:block;height:100%;border-radius:2px}
+.rmeta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute)}
+.vcard{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:none;text-align:start;font:inherit;color:inherit;margin-bottom:8px}
+.vcard .ic{width:48px;height:48px;border-radius:14px}
+.vcard .t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.vcard .t b{font-size:17px;font-weight:600}.vcard .t span{font-size:13px;color:var(--mute)}
+.vcard .amt{text-align:end;font-weight:600;white-space:nowrap}.vcard .amt span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.addv{width:100%;min-height:44px;border:1px dashed var(--exp);border-radius:14px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink)}
+.gh{font-size:13px;font-weight:600;color:var(--mute);margin:26px 0 4px;letter-spacing:0}
+.gbox{border-top:1px solid var(--line)}
+.gbox>*{border-bottom:1px solid var(--line)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:16px}
+.srow select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-size:15px;color:var(--mute);text-align:end;padding:8px 0;cursor:pointer}
+.gpad{padding:12px 0}
+.hsave{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--redtx);min-height:44px;padding:0 10px}
 .status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--exp);display:inline-block}
 .status.cloud i{background:#2fae5b}
@@ -116,7 +169,7 @@ details.tbl th{color:var(--mute);font-size:13px}
 </style>
 <main id="app">
   <div class="top">
-    <h1 id="title">Garage log</h1>
+    <h1 id="title-wrap" style="flex:1 1 auto;margin:0"><span class="tsub" id="tsub"></span><span id="title">Garage log</span></h1>
     <select class="vsel" id="vsel" aria-label="Vehicle"></select>
     <a class="hbtn" href="#reminders" id="bell" aria-label="Reminders"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><b id="badge" hidden></b></a>
   </div>
@@ -164,7 +217,7 @@ details.tbl th{color:var(--mute);font-size:13px}
 
 <style>
 .list{display:flex;flex-direction:column}
-.row{display:flex;gap:12px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;width:100%;min-height:56px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;width:100%;min-height:56px}
 .row:last-child{border-bottom:0}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--surf)}
 .ic.fuel{background:var(--ink);color:var(--bg)}.ic.service{background:var(--surf);color:var(--ink)}
@@ -173,7 +226,7 @@ details.tbl th{color:var(--mute);font-size:13px}
 .row .t span{font-size:13px;color:var(--mute)}
 .row .amt{font-weight:600;text-align:end;white-space:nowrap}
 .row .amt span{display:block;font-size:13px;color:var(--mute);font-weight:400}
-.mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:16px 4px 4px;font-weight:600}
+.mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:18px 0 6px;font-weight:500;border-bottom:1px solid var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--surf);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -182,7 +235,8 @@ details.tbl th{color:var(--mute);font-size:13px}
 .pill.due{background:var(--red);color:#fff}.pill.soon{background:var(--ink);color:var(--bg)}
 .empty{padding:28px 8px;text-align:center;color:var(--mute)}
 .sect{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
-.sect h2{margin:0}
+.sect a{text-decoration:none}
+.sect h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0}
 </style>
 
 <style>
@@ -266,7 +320,7 @@ textarea.io{width:100%;min-height:120px;border:0;border-radius:10px;background:v
 </style>
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="shTitle">
   <div class="sheet">
-    <div class="fhead"><button class="hb" data-act="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="shTitle">Add</h3><button class="hb" data-act="savehdr" aria-label="Save"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    <div class="fhead"><button class="hb" data-act="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="shTitle">Add</h3><button class="hsave" data-act="savehdr" id="hsave">Sichern</button></div>
     <div id="shBody"></div>
   </div>
 </div>
@@ -286,7 +340,7 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'
 
 /* ---------- language ---------- */
 const STR={
-en:{appTitle:'Garage log',home:'Home',geoLocating:'Finding your location…',geoSearching:'Looking for stations nearby…',geoDenied:'Location access is off. Allow it in iPhone Settings → Privacy & Security → Location Services → Safari Websites.',geoUnavail:'Location is not available here.',geoNone:'No fuel stations found nearby.',geoError:'Could not load nearby stations. Check your internet connection.',geoTkError:'Tankerkönig did not accept the API key. Check it under Garage.',nearT:'Nearby',hereBefore:'you filled up here before',locate:'Find stations near me',
+en:{appTitle:'Garage log',home:'Home',overview:'Overview',bestMonth:'Best',avgShort:'Ø consumption',geoLocating:'Finding your location…',geoSearching:'Looking for stations nearby…',geoDenied:'Location access is off. Allow it in iPhone Settings → Privacy & Security → Location Services → Safari Websites.',geoUnavail:'Location is not available here.',geoNone:'No fuel stations found nearby.',geoError:'Could not load nearby stations. Check your internet connection.',geoTkError:'Tankerkönig did not accept the API key. Check it under Garage.',nearT:'Nearby',hereBefore:'you filled up here before',locate:'Find stations near me',
  nearbyT:'Nearby stations',useLoc:'Suggest stations from my location',tkKey:'Tankerkönig API key (optional, for live prices)',tkHelp:'Get a free key at',tkNoKey:'Without a key, station names come from OpenStreetMap.',locPrivacy:'Your location is only used while you add a refuel. It is sent to Tankerkönig or OpenStreetMap to find stations, and saved with the refuel so the app can recognise the station next time.',entriesRange:(n,a,b)=>`${n} entries (${a} – ${b})`,kCost:'Costs',kVol:'Volume',kPrice:'Avg price',kEff:'Efficiency',tot:'Total',perDay:'Per day',perU:u=>`Per ${u}`,perFill:'Per fill-up',lowest:'Lowest',highest:'Highest',overall:'Overall average',
  routine:'Refuelling routine',between:'Between fill-ups',freq:'Frequency',everyD:d=>`every ${d} days`,rangeEst:'Estimated range',forecast:'Monthly forecast',fullShare:(a,b,p)=>`${a} of ${b} fill-ups were full tanks (${p} %). Consumption is measured from one full tank to the next.`,
  fuelCard:'Fuel',latestCons:'Consumption · latest',latestCpd:u=>`Fuel cost per ${u} · latest`,avgPeriod:x=>`Average in period ${x}`,stationsT:'Fuel stations',noStations:'Add a station name to your refuels to compare stations.',cheaper:'cheaper than your average',pricier:'more expensive than your average',
@@ -310,7 +364,7 @@ en:{appTitle:'Garage log',home:'Home',geoLocating:'Finding your location…',geo
  myCar:'My car',reminderDef:'Reminder',
  cat:{Insurance:'Insurance',Parking:'Parking',Tolls:'Tolls',Tax:'Tax','Car wash':'Car wash',Fine:'Fine',Financing:'Financing',Accessories:'Accessories',Other:'Other','Oil change':'Oil change',Tires:'Tires',Brakes:'Brakes',Inspection:'Inspection',Battery:'Battery',Filters:'Filters',Repair:'Repair',Bodywork:'Bodywork',Petrol:'Petrol','Super E10':'Super E10','Super E5':'Super E5','Super Plus':'Super Plus','Premium Diesel':'Premium Diesel',Electricity:'Electricity',Diesel:'Diesel',Electric:'Electric',Hybrid:'Hybrid',LPG:'LPG',CNG:'CNG'},
  demo:{car:'My hatchback',hw:'Highway station',corner:'Corner station',oil:'Oil change',ins:'Insurance renewal'}},
-de:{appTitle:'Garagenbuch',home:'Start',geoLocating:'Standort wird ermittelt…',geoSearching:'Suche Tankstellen in der Nähe…',geoDenied:'Standortzugriff ist aus. Erlaube ihn unter Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites.',geoUnavail:'Standort ist hier nicht verfügbar.',geoNone:'Keine Tankstellen in der Nähe gefunden.',geoError:'Tankstellen in der Nähe konnten nicht geladen werden. Prüfe deine Internetverbindung.',geoTkError:'Tankerkönig hat den API-Key nicht akzeptiert. Prüfe ihn unter Garage.',nearT:'In der Nähe',hereBefore:'hier schon getankt',locate:'Tankstellen in meiner Nähe suchen',
+de:{appTitle:'Garagenbuch',home:'Start',overview:'Übersicht',bestMonth:'Bester Wert',avgShort:'Ø Verbrauch',geoLocating:'Standort wird ermittelt…',geoSearching:'Suche Tankstellen in der Nähe…',geoDenied:'Standortzugriff ist aus. Erlaube ihn unter Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Safari-Websites.',geoUnavail:'Standort ist hier nicht verfügbar.',geoNone:'Keine Tankstellen in der Nähe gefunden.',geoError:'Tankstellen in der Nähe konnten nicht geladen werden. Prüfe deine Internetverbindung.',geoTkError:'Tankerkönig hat den API-Key nicht akzeptiert. Prüfe ihn unter Garage.',nearT:'In der Nähe',hereBefore:'hier schon getankt',locate:'Tankstellen in meiner Nähe suchen',
  nearbyT:'Tankstellen in der Nähe',useLoc:'Tankstellen per Standort vorschlagen',tkKey:'Tankerkönig-API-Key (optional, für aktuelle Preise)',tkHelp:'Kostenlosen Key gibt es unter',tkNoKey:'Ohne Key kommen die Tankstellennamen von OpenStreetMap.',locPrivacy:'Dein Standort wird nur beim Erfassen einer Tankfüllung genutzt. Er wird an Tankerkönig oder OpenStreetMap gesendet, um Tankstellen zu finden, und mit der Tankfüllung gespeichert, damit die App die Tankstelle beim nächsten Mal erkennt.',entriesRange:(n,a,b)=>`${n} Einträge (${a} – ${b})`,kCost:'Kosten',kVol:'Volumen',kPrice:'Ø Preis',kEff:'Effizienz',tot:'Gesamt',perDay:'Pro Tag',perU:u=>`Pro ${u}`,perFill:'Pro Tankfüllung',lowest:'Niedrigster',highest:'Höchster',overall:'Gesamtdurchschnitt',
  routine:'Tankroutine',between:'Zwischen Tankfüllungen',freq:'Häufigkeit',everyD:d=>`alle ${d} Tage`,rangeEst:'Geschätzte Reichweite',forecast:'Monatsprognose',fullShare:(a,b,p)=>`${a} von ${b} Tankfüllungen mit vollem Tank (${p} %). Der Verbrauch wird von einer Volltankung bis zur nächsten gemessen.`,
  fuelCard:'Kraftstoff',latestCons:'Verbrauch · zuletzt',latestCpd:u=>`Kraftstoffkosten pro ${u} · zuletzt`,avgPeriod:x=>`Durchschnitt im Zeitraum ${x}`,stationsT:'Tankstellen',noStations:'Trage bei Tankfüllungen eine Tankstelle ein, um Tankstellen zu vergleichen.',cheaper:'günstiger als dein Durchschnitt',pricier:'teurer als dein Durchschnitt',
@@ -461,6 +515,7 @@ function setLang(l,persist=true){
   document.querySelector('.nav .add')?.setAttribute('aria-label',T().addEntry);
   $('vsel')?.setAttribute('aria-label',T().vehicleL);
   document.querySelector('[data-act=close]')?.setAttribute('aria-label',T().close);
+  if($('hsave'))$('hsave').textContent=T().save;
   if(persist&&!isDemo())put({...S(),id:'settings',kind:'settings',lang:l});
   $('view').innerHTML='';
 }
@@ -475,7 +530,8 @@ function render(){
   const L=T(),v=curV(),vs=vehicles();
   $('vsel').innerHTML=vs.map(x=>`<option value="${esc(x.id)}"${v&&x.id===v.id?' selected':''}>${esc(x.name||L.vehicleL)}</option>`).join('');
   $('vsel').style.display=vs.length>1?'':'none';
-  $('title').textContent=view==='garage'?L.garage:view==='history'?L.history:view==='reminders'?L.reminders:view==='reports'?L.reports:(v?.name||L.appTitle);
+  $('title').textContent=view==='garage'?L.garage:view==='history'?L.history:view==='reminders'?L.reminders:view==='reports'?L.reports:(v?L.overview:L.appTitle);
+  $('tsub').textContent=view==='home'&&v?`${v.name||L.vehicleL} · ${nf(stats(v).last)} ${S().dist}`:'';
   {const n=v?of(v.id,['reminder']).filter(r=>remState(r,stats(v).last).k==='due').length:0;$('badge').hidden=!n;$('badge').textContent=n;$('bell').setAttribute('aria-label',L.reminders);$('bell').toggleAttribute('aria-current',view==='reminders')}
   $('demo').innerHTML=isDemo()?`<div class="demo"><p>${esc(L.sample)}</p><button class="btn red" data-act="start">${esc(L.addMyCar)}</button></div>`:'';
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -519,31 +575,22 @@ function renderHome(v){
   const catHtml=cats.map(([k,o])=>`<div class="cat"><span>${esc(k)}</span><b>${esc(money(o.a,0))} <span class="mute small">${nf(o.a/(s.total||1)*100)}%</span></b><div class="bar"><i style="width:${o.a/cmax*100}%;background:${o.kind==='fuel'?'var(--fuel)':o.kind==='service'?'var(--srv)':'var(--exp)'}"></i></div></div>`).join('');
   const recent=sortEntries([...s.es]).slice(0,5);
 
+  const segAll=s.segs.slice(-14),bi=cv.indexOf(best);
   $('view').innerHTML=`
-  <section class="hero">
-    <div class="cluster">
-      <span class="lab">${esc(L.avgCons)}${s.segs.length?' · '+esc(L.intervals(s.segs.length)):''}</span>
-      <div class="big">${s.avg?nf(s.avg.v,1):'–'}<small>${s.avg?esc(s.avg.u):''}</small></div>
-      ${s.avg?'':`<span class="lab">${esc(L.needTwo)}</span>`}
-      <div class="spark" aria-hidden="true">${spark}</div>
-      ${spark?`<span class="lab">${esc(L.sparkKey)}</span>`:''}
-    </div>
-    <div class="strips">
-      <div class="strip"><span>${esc(L.odometer)}</span><b>${nf(s.last)}</b><span>${du}</span></div>
-      <div class="strip"><span>${esc(L.spentMonth)}</span><b>${esc(money(s.month,0))}</b><span>${delta===null?esc(L.noLastMonth):`<span class="${delta>0?'up':''}">${delta>0?'+':''}${nf(delta)}%</span> ${esc(L.vsLast)}`}</span></div>
-      <div class="strip"><span>${esc(L.costPer(st.dist))}</span><b>${s.cpd?esc(money(s.cpd,2)):'–'}</b><span>${esc(L.allCostsOver(nf(s.last-s.first),st.dist))}</span></div>
-      <div class="strip"><span>${esc(L.lastPrice)}</span><b>${lf?esc(money(lf.price,3)):'–'}</b><span>${lf?esc(L.per(st.vol)+' · '+fdate(lf.date,{day:'numeric',month:'short'})):esc(L.noRefuels)}</span></div>
-      <button class="strip wide ${nr&&nr.s.k==='due'?'alert':''}" style="border:0;text-align:start" data-act="${nr?'edit':'newrem'}" ${nr?`data-id="${esc(nr.r.id)}"`:''}><span>${esc(L.nextRem)}</span><b>${nr?esc(nr.r.title):esc(L.noneSet)}</b><span>${nr?esc(nr.s.t):esc(L.remHint)}</span></button>
-      <div class="strip wide"><span>${esc(L.totalOn(v.name||L.vehicleL))}</span><b>${esc(money(s.total,0))}</b><span>${esc(L.entries(s.es.length))}</span></div>
-    </div>
+  <section class="hx">
+    <span class="lab">${esc(L.avgShort)}${s.segs.length?' · '+esc(L.fillups(s.segs.length+1)):''}</span>
+    <div class="big">${s.avg?nf(s.avg.v,2):'–'}<small>${s.avg?esc(s.avg.u):''}</small></div>
+    ${s.avg?'':`<p class="lab" style="margin:8px 0 0">${esc(L.needTwo)}</p>`}
+    ${spark?`<div class="spark" aria-hidden="true">${spark}</div><div class="cap"><span>${esc(fdate(segAll[0].date,{month:'short'}))}</span><span><b style="color:var(--ink);font-weight:600">${esc(L.bestMonth)}</b> ${esc(fdate(segAll[bi].date,{day:'numeric',month:'short'}))} · ${nf(best,1)}</span><span>${esc(fdate(segAll[segAll.length-1].date,{month:'short'}))}</span></div>`:''}
   </section>
-  <div class="grid2">
-    <div class="card"><h2>${esc(L.lastSix)}</h2><div class="months">${months}</div>
-      <div class="key"><span><i style="background:var(--fuel)"></i>${esc(L.kFuel)}</span><span><i style="background:var(--srv)"></i>${esc(L.kService)}</span><span><i style="background:var(--exp)"></i>${esc(L.kExpense)}</span></div></div>
-    <div class="card"><h2>${esc(L.whereMoney)}</h2><div class="cats">${catHtml||`<div class="empty">${esc(L.nothing)}</div>`}</div></div>
-  </div>
-  <div class="sect"><h2>${esc(L.recent)}</h2><a href="#history" class="mute small">${esc(L.seeAll)}</a></div>
-  <div class="card list" style="padding:4px 12px">${recent.map(e=>row(e,s)).join('')||`<div class="empty">${esc(L.firstRefuel)}</div>`}</div>`;
+  <section class="dgrid">
+    <div><span>${esc(fdate(t,{month:'long'}))}</span><b>${esc(money(s.month))}</b><small>${delta===null?esc(L.noLastMonth):`${delta>0?'+':'−'}${nf(Math.abs(delta))} % ${esc(L.vsLast)}`}</small></div>
+    <div><span>${esc(L.costPer(st.dist))}</span><b>${s.cpd?esc(money(s.cpd,2)):'–'}</b><small>${esc(L.allCostsOver(nf(s.last-s.first),st.dist))}</small></div>
+    <div><span>${esc(L.lastPrice)}</span><b>${lf?esc(money(lf.price,3)):'–'}</b><small>${lf?esc(tc(lf.grade||defGrade(v))+' · '+fdate(lf.date,{day:'numeric',month:'short'})):esc(L.noRefuels)}</small></div>
+    <button class="${nr&&nr.s.k==='due'?'due':''}" data-act="${nr?'edit':'newrem'}" ${nr?`data-id="${esc(nr.r.id)}"`:''}><span>${esc(nr&&nr.s.k==='due'?L.due:L.nextRem)}</span><b>${nr?esc(nr.r.title):esc(L.noneSet)}</b><small>${nr?esc(nr.s.t):esc(L.remHint)}</small></button>
+  </section>
+  <div class="sect"><h2>${esc(L.recent)}</h2><a href="#history" class="mute small" style="min-height:44px;display:flex;align-items:center">${esc(L.seeAll)}</a></div>
+  <div class="list">${recent.map(e=>row(e,s)).join('')||`<div class="empty">${esc(L.firstRefuel)}</div>`}</div>`;
 }
 
 let hFilter='all',hQuery='';
@@ -551,9 +598,9 @@ function renderHistory(v){
   const L=T();
   if(!v){$('view').innerHTML=`<div class="card empty">${esc(L.addFirst)}</div>`;return}
   if(!$('hlist')){
-    $('view').innerHTML=`<input class="search" id="hq" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}">
+    $('view').innerHTML=`<label class="searchbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}"></label>
     <div class="chips" id="hchips">${[['all',L.all],['fuel',L.refuels],['service',L.services],['expense',L.expenses]].map(([k,l])=>`<button class="chip" data-act="hf" data-k="${k}">${esc(l)}</button>`).join('')}</div>
-    <div class="card list" id="hlist" style="padding:4px 12px"></div>`;
+    <div class="list" id="hlist"></div>`;
     $('hq').value=hQuery;
   }
   document.querySelectorAll('#hchips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===hFilter));
@@ -570,13 +617,21 @@ function renderRem(v){
   const L=T();
   if(!v){$('view').innerHTML=`<div class="card empty">${esc(L.addFirst)}</div>`;return}
   const s=stats(v),rs=of(v.id,['reminder']).map(r=>({r,s:remState(r,s.last)})).sort((a,b)=>rank[a.s.k]-rank[b.s.k]||(a.r.dueDate||'9').localeCompare(b.r.dueDate||'9'));
-  const pill={due:L.due,soon:L.soon,done:L.done,ok:L.planned};
-  $('view').innerHTML=`<div class="card list" style="padding:4px 12px">${rs.map(({r,s:x})=>`
-    <div class="row" style="cursor:default"><span class="ic">${icon('reminder')}</span>
-      <button class="t" style="border:0;background:none;text-align:start;padding:0" data-act="edit" data-id="${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(x.t)}${num(r.repeatKm)||num(r.repeatMonths)?' · '+esc(L.repeats):''}</span></button>
-      <span class="pill ${x.k}">${esc(pill[x.k])}</span>
-      ${x.k!=='done'?`<button class="btn ghost" style="min-height:40px;padding:6px 12px" data-act="done" data-id="${esc(r.id)}">${esc(L.done)}</button>`:''}
-    </div>`).join('')||`<div class="empty">${esc(L.noRems)}</div>`}</div>
+  const names={due:L.due,soon:L.soon,ok:L.planned,done:L.done},cols={due:'var(--redtx)',soon:'var(--ink)',ok:'var(--mute)',done:'var(--exp)'};
+  const pct=(r,k)=>{if(k==='due'||k==='done')return 100;let p=0;
+    if(num(r.dueOdo)>0){const span=num(r.repeatKm)||Math.max(1,num(r.dueOdo)-num(v.odo0)||10000);p=Math.max(p,1-(num(r.dueOdo)-s.last)/span)}
+    if(r.dueDate){const span=(num(r.repeatMonths)||12)*30.4,left=days(today(),r.dueDate);p=Math.max(p,1-left/span)}
+    return Math.round(Math.max(3,Math.min(100,p*100)))};
+  const dueTxt=r=>[r.dueDate?fdate(r.dueDate,{day:'numeric',month:'short',year:'numeric'}):'',num(r.dueOdo)>0?nf(r.dueOdo)+' '+S().dist:''].filter(Boolean).join(' · ');
+  const rep=r=>[num(r.repeatKm)?nf(r.repeatKm)+' '+S().dist:'',num(r.repeatMonths)?num(r.repeatMonths)+' M':''].filter(Boolean).join(' / ');
+  let html='';
+  ['due','soon','ok','done'].forEach(k=>{const g=rs.filter(x=>x.s.k===k);if(!g.length)return;
+    html+=`<div class="grp" style="color:${cols[k]}"><i style="background:${cols[k]}"></i>${esc(names[k])}</div>`+g.map(({r,s:x})=>`
+    <div class="rem"><div class="rtop"><button class="t" data-act="edit" data-id="${esc(r.id)}"><b>${esc(r.title)}</b><span>${esc(rep(r)?L.repeats+' · '+rep(r):(r.note||''))}</span></button>
+      ${k!=='done'?`<button class="btn ghost sm" data-act="done" data-id="${esc(r.id)}">${esc(L.done)}</button>`:''}</div>
+      <div class="rbar" aria-hidden="true"><i style="width:${pct(r,k)}%;background:${cols[k]}"></i></div>
+      <div class="rmeta"><span>${esc(x.t)}</span><span>${esc(dueTxt(r))}</span></div></div>`).join('')});
+  $('view').innerHTML=`${html||`<div class="empty">${esc(L.noRems)}</div>`}
   <div class="acts"><button class="btn red" data-act="newrem">${esc(L.newRem)}</button></div>`;
 }
 
@@ -584,32 +639,32 @@ function renderGarage(){
   const L=T(),st=S(),vs=vehicles(),real=live().map(clean);
   const opt=(list,cur,lab=x=>x)=>list.map(c=>`<option value="${esc(c)}"${c===cur?' selected':''}>${esc(lab(c))}</option>`).join('');
   $('view').innerHTML=`
-  <div class="card list" style="padding:4px 12px">${vs.map(v=>{const s=stats(v);return `<button class="row" data-act="editv" data-id="${esc(v.id)}"><span class="ic fuel">${icon('vehicle')}</span><span class="t"><b>${esc(v.name||L.vehicleL)}</b><span>${esc([v.make,v.model,v.plate,v.fuel&&tc(v.fuel)].filter(Boolean).join(' · '))}</span></span><span class="amt">${nf(s.last)} ${esc(st.dist)}<span>${esc(money(s.total,0))} ${esc(L.total)}</span></span></button>`}).join('')}</div>
-  <div class="acts"><button class="btn red" data-act="start">${esc(L.addVehicle)}</button></div>
-  <div class="sect"><h2>${esc(L.syncT)}</h2></div>
-  <div class="card" id="synccard"></div>
-  <div class="sect"><h2>${esc(L.nearbyT)}</h2></div>
-  <div class="card">
+  ${vs.map(v=>{const s=stats(v);return `<button class="vcard" data-act="editv" data-id="${esc(v.id)}"><span class="ic fuel">${icon('vehicle')}</span><span class="t"><b>${esc(v.name||L.vehicleL)}</b><span>${esc([v.model,v.plate,v.fuel&&tc(v.fuel)].filter(Boolean).join(' · '))}</span></span><span class="amt">${nf(s.last)} ${esc(st.dist)}<span>${esc(money(s.total,0))} ${esc(L.total)}</span></span></button>`}).join('')}
+  <button class="addv" data-act="start">+ ${esc(L.addVehicle)}</button>
+  <h2 class="gh">${esc(L.syncT)}</h2>
+  <div class="gbox"><div class="gpad" id="synccard"></div></div>
+  <h2 class="gh">${esc(L.nearbyT)}</h2>
+  <div class="gbox"><div class="gpad">
     <label class="ftog" for="s_geo">${esc(L.useLoc)}<input type="checkbox" role="switch" class="sw" id="s_geo"${st.geo!==false?' checked':''}></label>
     <label class="f w" style="margin-top:12px">${esc(L.tkKey)}<input id="s_tk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.tkKey||'')}"></label>
     <p class="mute small" style="margin:8px 0 0">${esc(L.tkHelp)} <a href="https://creativecommons.tankerkoenig.de/" target="_blank" rel="noopener">creativecommons.tankerkoenig.de</a>. ${esc(L.tkNoKey)}</p>
     <p class="mute small" style="margin:8px 0 0">${esc(L.locPrivacy)}</p>
+  </div></div>
+  <h2 class="gh">${esc(L.units)}</h2>
+  <div class="gbox">
+    <label class="srow">${esc(L.language)}<select id="s_lang">${opt(['de','en'],lang,x=>x==='de'?'Deutsch':'English')}</select></label>
+    <label class="srow">${esc(L.currency)}<select id="s_cur">${opt(['€','$','£','CHF','kr','zł','¥'],st.cur.trim())}</select></label>
+    <label class="srow">${esc(L.distance)}<select id="s_dist">${opt(['km','mi'],st.dist)}</select></label>
+    <label class="srow">${esc(L.volume)}<select id="s_vol">${opt(['L','gal','kWh'],st.vol)}</select></label>
   </div>
-  <div class="sect"><h2>${esc(L.units)}</h2></div>
-  <div class="card set">
-    <label class="f">${esc(L.language)}<select id="s_lang">${opt(['de','en'],lang,x=>x==='de'?'Deutsch':'English')}</select></label>
-    <label class="f">${esc(L.currency)}<select id="s_cur">${opt(['€','$','£','CHF','kr','zł','¥'],st.cur.trim())}</select></label>
-    <label class="f">${esc(L.distance)}<select id="s_dist">${opt(['km','mi'],st.dist)}</select></label>
-    <label class="f">${esc(L.volume)}<select id="s_vol">${opt(['L','gal','kWh'],st.vol)}</select></label>
-  </div>
-  <div class="sect"><h2>${esc(L.backup)}</h2></div>
-  <div class="card">
+  <h2 class="gh">${esc(L.backup)}</h2>
+  <div class="gbox"><div class="gpad">
     <p class="status" id="stat" style="margin:0 0 10px"></p>
     <p class="mute small" style="margin:0 0 10px">${esc(L.records(real.length))}</p>
     <div class="acts" style="margin-top:0;margin-bottom:14px"><button class="btn red" data-act="export">${esc(L.exportFile)}</button><label class="btn" style="display:inline-flex;align-items:center;justify-content:center;flex:1">${esc(L.importFile)}<input type="file" id="ifile" accept=".json,application/json" hidden></label></div>
     <textarea class="io" id="io" aria-label="${esc(L.backupData)}" spellcheck="false">${esc(JSON.stringify(real))}</textarea>
     <div class="acts"><button class="btn ghost" data-act="copy">${esc(L.copyBackup)}</button><button class="btn ghost" data-act="import">${esc(L.importPasted)}</button></div>
-  </div>`;
+  </div></div>`;
   renderStatus();renderSync();
 }
 function renderSync(){
@@ -797,12 +852,12 @@ function renderReports(v){
   const sTop=stations.slice().sort((a,b)=>b.vol-a.vol),sParts=sTop.slice(0,6).map(x=>({name:x.name,color:stCol(x.name),val:x.vol}));
   if(sTop.length>6)sParts.push({name:L.others,color:'var(--exp)',val:sTop.slice(6).reduce((a,x)=>a+x.vol,0)});
   const donuts=donut(L.donutGrades,gParts,vu)+(stations.length?donut(L.donutStations,sParts,vu):'');
-  const chip=(p,l)=>`<button class="chip" data-act="rp" data-p="${p}" aria-pressed="${rPeriod===p}">${esc(l)}</button>`;
+  const chip=(p,l)=>`<button data-act="rp" data-p="${p}" aria-pressed="${rPeriod===p}">${esc(l)}</button>`;
   const tile=(l,val,sub)=>`<div class="strip"><span>${esc(l)}</span><b>${esc(val)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>`;
   const none=`<div class="empty">${esc(L.noData)}</div>`;
 
   $('view').innerHTML=`
-  <div class="chips">${chip(3,'3 M')}${chip(6,'6 M')}${chip(12,'12 M')}${chip(0,L.pAll)}</div>
+  <div class="seg period" role="group" aria-label="Zeitraum">${chip(3,'3 M')}${chip(6,'6 M')}${chip(12,'12 M')}${chip(0,L.pAll)}</div>
   ${cards}
   <div class="rgrid">
     <div class="card"><h2>${esc(L.chCons)}</h2>${segs.length?`<div class="chart" id="chCons"></div>${legend(cGroups.map(([k])=>[tc(k),GCOL[k]]))}
